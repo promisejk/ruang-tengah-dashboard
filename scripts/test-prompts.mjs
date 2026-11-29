@@ -30,7 +30,7 @@ const tests = [
   ["Transcript pasted verbatim", full.includes(SAMPLE_TRANSCRIPT.trim())],
   ["DM: three priority labels, scam flag, no promises", dm.includes('"Reply today", "This week", "No reply needed"') && dm.includes("spam or a scam") && dm.includes("Never promise rates")],
   ["DM: focus list follows checkboxes", dm.includes("collaboration and sponsorship") && !dm.includes("complaints (audio")],
-  ["No em dashes in prompts", ![full, some, withTpl, dm].some((p) => p.includes("—"))],
+  ["No em dashes in prompts", ![full, some, withTpl, dm].some((p) => p.includes(String.fromCharCode(0x2014)))],
 ];
 let failed = 0;
 for (const [name, ok] of tests) { if (!ok) failed++; console.log(`${ok ? "PASS" : "FAIL"}  ${name}`); }
