@@ -14,7 +14,7 @@ Things to fix or add before going live. Add anything postponed here.
 - [ ] Search that no real Indonesian podcast uses the fictional names in trends.json
 - [x] Lighthouse on the production build (29 Nov 2026): Overview performance 84, accessibility 100, best practices 100, SEO 100; Report 84 / 100 / 100 / 100. Pages lazy-loaded except Overview.
 
-- [x] PORTFOLIO_URL set to https://darreljk.vercel.app
+- [x] PORTFOLIO_URL set to https://darrel-portfolio-psi.vercel.app (darreljk.vercel.app returned 404, fixed 2026-11-29)
 - [ ] Search that the fictional judol site names in src/content/comments.js (TEHMANIS88, PISANGGORENG303, MANGGAWIN 818, RUKO777) aren't real sites
 - [ ] Try the Content Package prompt in Claude and ChatGPT once with the sample text, and adjust wording if an answer breaks a rule
 
