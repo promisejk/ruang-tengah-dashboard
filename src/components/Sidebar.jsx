@@ -25,7 +25,7 @@ export default function Sidebar({ onNavigate }) {
           <div key={group.group} className="mb-5">
             <p className="px-3 pb-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">{group.group}</p>
             <ul className="space-y-0.5">
-              {group.items.map(({ path, label, icon: Icon, phase }) => (
+              {group.items.map(({ path, label, icon: Icon, empty }) => (
                 <li key={path}>
                   <NavLink
                     to={path}
@@ -39,7 +39,7 @@ export default function Sidebar({ onNavigate }) {
                   >
                     <Icon size={18} strokeWidth={1.8} aria-hidden />
                     <span className="flex-1">{label}</span>
-                    {phase > 1 && (
+                    {empty && (
                       <span className="rounded-md bg-page px-1.5 py-0.5 text-[10px] font-medium text-muted">Soon</span>
                     )}
                   </NavLink>

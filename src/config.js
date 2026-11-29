@@ -40,8 +40,8 @@ export const COLORS = {
 
 /*
   Sidebar menu. Each group has a small uppercase label.
-  `phase` says when a page gets built; pages above Phase 1 show an
-  empty state with `empty` as their copy.
+  `phase` says when a page was (or will be) built. Pages that still have
+  `empty` copy are not built yet: they show an empty state and a "Soon" tag.
 */
 export const NAV = [
   {
@@ -55,15 +55,10 @@ export const NAV = [
     items: [
       { path: "/youtube", label: "YouTube", icon: MonitorPlay, phase: 1, subtitle: "Subscriber growth, this week's top videos and where views come from." },
       { path: "/instagram", label: "Instagram", icon: Camera, phase: 1, subtitle: "Follower growth, reach and engagement, and this week's best posts and stories." },
-      {
-        path: "/clips", label: "Clips", icon: Scissors, phase: 2,
-        subtitle: "Every Short and Reel traced back to its full episode.",
-        empty: { title: "No clip tracking yet", hint: "Arrives in Phase 2: clips per episode and how many viewers each clip sent to the full episode." },
-      },
+      { path: "/clips", label: "Clips", icon: Scissors, phase: 2, subtitle: "How clips drive full episodes" },
       {
         path: "/ab-testing", label: "A/B Testing", icon: FlaskConical, phase: 2,
-        subtitle: "Thumbnail and title tests, and which variant won.",
-        empty: { title: "No tests to show yet", hint: "Arrives in Phase 2: click-through rate per variant, the winner and the lift." },
+        subtitle: "Title and thumbnail tests on episodes. Like YouTube's Test & Compare, the winner is the variant with the most watch time.",
       },
     ],
   },

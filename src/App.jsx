@@ -10,13 +10,15 @@ import YouTube from "./pages/YouTube.jsx";
 import Instagram from "./pages/Instagram.jsx";
 import Calendar from "./pages/Calendar.jsx";
 import Trends from "./pages/Trends.jsx";
+import Clips from "./pages/Clips.jsx";
+import ABTesting from "./pages/ABTesting.jsx";
 
 /*
   App = the frame (sidebar + top bar) plus the router.
   The router swaps the page inside the frame based on the URL, so every
   page has its own link (/youtube, /calendar) that can be shared.
 */
-const BUILT = { "/": Overview, "/youtube": YouTube, "/instagram": Instagram, "/calendar": Calendar, "/trends": Trends };
+const BUILT = { "/": Overview, "/youtube": YouTube, "/instagram": Instagram, "/calendar": Calendar, "/trends": Trends, "/clips": Clips, "/ab-testing": ABTesting };
 
 export default function App() {
   return (
