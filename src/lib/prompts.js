@@ -67,7 +67,9 @@ function outputSpec(key, ep, hasTemplate) {
         [
           "Give 3 title options.",
           "Each title is at most 70 characters in total.",
-          "Put the hook first: the most interesting part of the conversation goes at the start.",
+          ep
+            ? "Put the hook first in the <title> part: the most interesting part of the conversation goes right after the episode number."
+            : "Put the hook first: the most interesting part of the conversation goes at the start.",
           ep
             ? `Keep the channel format exactly: "Eps ${ep.number}: <title> ft. ${ep.guest}". The 70 characters include the "Eps ${ep.number}: " prefix and the " ft. ${ep.guest}" ending.`
             : "Show the character count after each title.",

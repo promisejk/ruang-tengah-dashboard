@@ -74,8 +74,7 @@ export const NAV = [
     items: [
       {
         path: "/tools/content-package", label: "Content Package", icon: PackageOpen, phase: 3,
-        subtitle: "Turn an episode transcript into titles, captions and clip ideas.",
-        empty: { title: "Nothing generated yet", hint: "Arrives in Phase 3: paste a transcript, build a ready-made prompt, copy it into Claude." },
+        subtitle: "Turn an episode transcript into a ready-made prompt for titles, thumbnail text, clips, descriptions and captions.",
       },
       {
         path: "/tools/dm-summary", label: "DM Summary", icon: MessageSquareText, phase: 3,
