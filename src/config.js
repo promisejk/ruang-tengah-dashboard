@@ -22,8 +22,8 @@ export const PODCAST_FULL = "Ruang Tengah Podcast";
 export const APP_TITLE = "Ruang Tengah Command Center";
 export const HONESTY_LABEL = "Fictional podcast · Simulated data";
 
-// Darrel's portfolio site. Placeholder until Phase 4 (deploy), when the real URL goes here.
-export const PORTFOLIO_URL = "#";
+// Darrel's portfolio site, used by "Back to portfolio" in the welcome popup
+export const PORTFOLIO_URL = "https://darreljk.vercel.app";
 
 export const COLORS = {
   accent: "#3f64a9",
