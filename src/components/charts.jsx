@@ -28,7 +28,7 @@ export function LineTrend({ data, x = "x", series, yFormat, tipX = (v) => v, tip
           <LineChart data={data} margin={{ top: 16, right: 12, bottom: 0, left: 0 }}>
             {grid}
             {shade && <ReferenceArea x1={shade.from} x2={shade.to} fill={COLORS.accent} fillOpacity={0.07} ifOverflow="visible" />}
-            <XAxis dataKey={x} tick={axis} tickLine={false} axisLine={{ stroke: COLORS.line }} ticks={xTicks} tickFormatter={tipX} minTickGap={24} />
+            <XAxis dataKey={x} tick={axis} tickLine={false} axisLine={{ stroke: COLORS.line }} ticks={xTicks} tickFormatter={(v) => tipX(v, false)} minTickGap={24} />
             <YAxis tick={axis} tickLine={false} axisLine={false} tickFormatter={yFormat} width={52} domain={yDomain} />
             <Tooltip
               cursor={{ stroke: COLORS.grey3, strokeWidth: 1 }}
@@ -83,7 +83,7 @@ export function Bars({ data, x = "x", y = "y", label, yFormat, tipX = (v) => v, 
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={data} margin={{ top: 8, right: 8, bottom: 0, left: 0 }} barCategoryGap="28%">
           {grid}
-          <XAxis dataKey={x} tick={axis} tickLine={false} axisLine={{ stroke: COLORS.line }} tickFormatter={tipX} minTickGap={16} />
+          <XAxis dataKey={x} tick={axis} tickLine={false} axisLine={{ stroke: COLORS.line }} tickFormatter={(v) => tipX(v, false)} minTickGap={16} />
           <YAxis tick={axis} tickLine={false} axisLine={false} tickFormatter={yFormat} width={52} />
           <Tooltip
             cursor={{ fill: COLORS.page }}

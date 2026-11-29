@@ -112,8 +112,9 @@ export function weeks(from, to) {
 
 // ---------- Posting time heatmap ----------
 // 2-hour windows starting at odd hours, so 19:00 to 21:00 is one column
-export const WINDOWS = [7, 9, 11, 13, 15, 17, 19, 21, 23];
-export const windowOf = (hour) => (hour < 7 ? null : Math.floor((hour - 7) / 2) * 2 + 7);
+// (23:00 is left out: almost nothing goes out that late)
+export const WINDOWS = [7, 9, 11, 13, 15, 17, 19, 21];
+export const windowOf = (hour) => (hour < 7 || hour >= 23 ? null : Math.floor((hour - 7) / 2) * 2 + 7);
 export const INDEX_CAP = 3; // one viral post counts as 3x normal at most, so it can't paint a square alone
 export const MIN_POSTS = 8; // squares with fewer posts are greyed out
 

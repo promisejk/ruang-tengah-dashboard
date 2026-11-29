@@ -32,9 +32,16 @@ export default function StatCard({ label, icon: Icon, value, format, change, cha
 }
 
 function Change({ change, unit, compareLabel }) {
-  const up = change >= 0;
-  const Arrow = up ? ArrowUpRight : ArrowDownRight;
   const text = unit === "pts" ? `${Math.abs(change * 100).toFixed(2)} pts` : `${Math.abs(change * 100).toFixed(1)}%`;
+  if (Math.abs(change) < 0.0005) {
+    return (
+      <p className="flex items-center gap-1 text-xs text-muted">
+        <span className="font-semibold">No change</span> {compareLabel}
+      </p>
+    );
+  }
+  const up = change > 0;
+  const Arrow = up ? ArrowUpRight : ArrowDownRight;
   return (
     <p className="flex items-center gap-1 text-xs">
       <span className={`inline-flex items-center gap-0.5 font-semibold ${up ? "text-up" : "text-down"}`}>

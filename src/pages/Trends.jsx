@@ -51,7 +51,14 @@ export default function Trends({ page }) {
 
 function TrendTable({ rows, viewsLabel }) {
   return (
-    <table className="w-full text-sm">
+    <table className="w-full table-fixed text-sm">
+      <colgroup>
+        <col className="w-14" />
+        <col />
+        <col className="hidden w-24 sm:table-column" />
+        <col className="w-24" />
+        <col className="w-16" />
+      </colgroup>
       <thead>
         <tr className="text-left text-[11px] font-semibold uppercase tracking-[0.06em] text-muted">
           <th className="pb-3 pr-2 font-semibold">#</th>
@@ -68,8 +75,8 @@ function TrendTable({ rows, viewsLabel }) {
               <span className={`text-sm font-bold tabular-nums ${r.highlight ? "text-accent" : "text-ink"}`}>{r.rank}</span>
               <RankMove now={r.rank} before={r.prevRank} />
             </td>
-            <td className="max-w-0 py-3 pr-2">
-              <p className={`truncate font-semibold ${r.highlight ? "text-accent" : "text-ink"}`} title={r.title}>{r.title}</p>
+            <td className="py-3 pr-3">
+              <p className={`line-clamp-2 font-semibold leading-snug ${r.highlight ? "text-accent" : "text-ink"}`} title={r.title}>{r.title}</p>
               <p className="truncate text-xs text-muted">{r.meta}</p>
             </td>
             <td className="hidden py-3 pr-2 sm:table-cell"><Sparkline values={r.weekly} highlight={r.highlight} /></td>

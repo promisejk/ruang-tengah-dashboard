@@ -83,7 +83,7 @@ function Row({ hour, week, items }) {
         const date = addDays(week, i);
         const here = items.filter((it) => it.date === date && it.hour === hour);
         return (
-          <div key={i} className={`min-h-11 space-y-1 border-b border-l border-line p-1 ${hour >= 19 && hour < 21 ? "bg-accent-soft/40" : ""}`}>
+          <div key={i} className={`min-h-11 space-y-1 border-b border-l border-line p-1 ${hour >= 19 && hour < 21 ? "bg-accent-soft" : ""}`}>
             {here.map((it) => <Item key={it.id} item={it} />)}
           </div>
         );

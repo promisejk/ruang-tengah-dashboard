@@ -22,7 +22,7 @@ export default function PostingHeatmap({ items }) {
   return (
     <div>
       <div className="overflow-x-auto pb-2">
-        <div className="grid min-w-[600px] grid-cols-[92px_repeat(9,minmax(0,1fr))] gap-1.5">
+        <div className="grid min-w-[600px] grid-cols-[92px_repeat(8,minmax(0,1fr))] gap-1.5">
           <div />
           {WINDOWS.map((w) => (
             <div key={w} className="pb-1 text-center text-[11px] text-muted">{hh(w)}</div>
