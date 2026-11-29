@@ -12,6 +12,7 @@ npm run dev        # local preview
 npm run data       # regenerate src/data/*.json (fixed seed, same output every time)
 npm run check      # print the key numbers behind every insight
 npm run patterns   # PASS/FAIL line for each pattern the story depends on
+npm run prompts    # PASS/FAIL line for each rule the tool prompts must contain
 npm run build      # production build in dist/
 ```
 
@@ -26,7 +27,8 @@ npm run build      # production build in dist/
 | Trends | 1 | Top 10 trending podcasts and clips (fictional channels) |
 | Clips | 2 | Episode-to-clips tracker: clips per episode, clicks to the full episode, clip fit chart, computed insights |
 | A/B Testing | 2 | Title and thumbnail tests in the style of YouTube's Test & Compare (winner by watch time share), computed learnings |
-| Content Package, DM Summary | 3 | "Build Prompt" tools: paste text, get a ready-made prompt to copy into Claude |
+| Content Package | 3 | Transcript in, ready-made prompt out: titles, thumbnail text, teaser clips, description + tags, Instagram captions. Tone and output language (Bahasa Indonesia or English) |
+| DM Summary | 3 | DMs and comments in, prompt out: priority table with scam flags, recurring themes with content ideas, draft replies |
 | Monthly Report | 4 | Results vs KPI targets |
 
 ## Data
@@ -38,6 +40,12 @@ npm run build      # production build in dist/
 - `instagram_posts.json` (reels and carousels with `parentEpisodeId` carry `clicksToEpisode`: link-in-bio clicks), `instagram_stories.json`, `instagram_account_daily.json`
 - `ab_tests.json`: up to 3 variants per test with title, thumbnail text and color, style tags, impressions, CTR and watch time share; `status` is running, winner or inconclusive
 - `trends.json`, `kpi_targets.json`, `ab_tests.json`, `scheduled_content.json`, `meta.json` (definitions)
+
+## Tools: the "Build Prompt" pattern
+
+The tools don't call an AI API. The form collects the inputs, `src/lib/prompts.js` assembles one ready-made prompt, and the user copies it into Claude or ChatGPT. Sample transcript, sample DMs and example outputs live in `src/content/` (demo copy, written for this project).
+
+A welcome popup explains the project on the first visit (remembered in localStorage) and can be reopened from "About this project" in the sidebar.
 
 ## Stack
 

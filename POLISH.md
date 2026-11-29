@@ -12,12 +12,15 @@ Things to fix or add before going live. Add anything postponed here.
 - [ ] Search that no real Indonesian podcast uses the fictional names in trends.json
 - [ ] Lighthouse check
 
+- [ ] Fill in PORTFOLIO_URL in src/config.js (welcome popup "Back to portfolio" link is "#" for now)
+- [ ] Try both tool prompts in Claude and ChatGPT once with the sample text, and adjust wording if an answer breaks a rule
+
 ## Postponed
 - [ ] Clips and A/B pages cover the whole period and ignore the Overview date filter (on purpose: clips keep sending viewers for weeks). Add a period selector if needed.
 - [ ] KPI row always shows November, because every filter option ends on 30 Nov. A month picker would let you look back at Jun to Oct.
 - [ ] Hook check table could be sortable like the Clips table.
 - [ ] Insight sentences are English templates filled with numbers. If the data changes a lot, reread them once.
-- [ ] Screenshots from the style reference never reached Claude; the UI follows the written brief. Compare side by side and list differences.
+- [ ] Screenshots from the style references (Phases 1 to 3, incl. Thumbnail Studio) never reached Claude; the UI follows the written brief. Compare side by side and list differences.
 - [ ] Upcoming Content: "View Calendar" wraps under the title on mid-size screens.
 - [ ] Weekly Engagement compares two different formulas (IG uses reach, YouTube uses views). The insight says so; consider splitting into two small charts.
 - [ ] 16 of 56 heatmap squares have fewer than 8 posts and stay blank.
