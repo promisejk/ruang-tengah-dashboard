@@ -1,0 +1,202 @@
+[
+ {
+  "id": "ab-01",
+  "videoId": "yt-ep-089",
+  "element": "thumbnail",
+  "startDate": "2026-06-09",
+  "endDate": "2026-06-23",
+  "variants": [
+   {
+    "id": "A",
+    "label": "Text on dark background",
+    "impressions": 163000,
+    "clicks": 5928,
+    "ctr": 0.0364
+   },
+   {
+    "id": "B",
+    "label": "Guest holding a prop",
+    "impressions": 163000,
+    "clicks": 6578,
+    "ctr": 0.0404
+   }
+  ],
+  "winner": "B",
+  "zScore": 5.93
+ },
+ {
+  "id": "ab-02",
+  "videoId": "yt-ep-095",
+  "element": "title",
+  "startDate": "2026-06-30",
+  "endDate": "2026-07-14",
+  "variants": [
+   {
+    "id": "A",
+    "label": "Belajar skill baru setelah kerja",
+    "impressions": 105500,
+    "clicks": 6244,
+    "ctr": 0.0592
+   },
+   {
+    "id": "B",
+    "label": "Belajar skill baru setelah kerja? Ini jawabannya",
+    "impressions": 105500,
+    "clicks": 6907,
+    "ctr": 0.0655
+   }
+  ],
+  "winner": "B",
+  "zScore": 5.97
+ },
+ {
+  "id": "ab-03",
+  "videoId": "yt-ep-101",
+  "element": "thumbnail",
+  "startDate": "2026-07-21",
+  "endDate": "2026-08-04",
+  "variants": [
+   {
+    "id": "A",
+    "label": "Text on dark background",
+    "impressions": 62500,
+    "clicks": 4490,
+    "ctr": 0.0718
+   },
+   {
+    "id": "B",
+    "label": "Guest holding a prop",
+    "impressions": 62500,
+    "clicks": 3619,
+    "ctr": 0.0579
+   }
+  ],
+  "winner": "A",
+  "zScore": 10
+ },
+ {
+  "id": "ab-04",
+  "videoId": "yt-ep-107",
+  "element": "title",
+  "startDate": "2026-08-11",
+  "endDate": "2026-08-25",
+  "variants": [
+   {
+    "id": "A",
+    "label": "Dana darurat: berapa yang cukup?",
+    "impressions": 95000,
+    "clicks": 5110,
+    "ctr": 0.0538
+   },
+   {
+    "id": "B",
+    "label": "Dana darurat: berapa yang cukup? Cerita jujur",
+    "impressions": 95000,
+    "clicks": 5194,
+    "ctr": 0.0547
+   }
+  ],
+  "winner": null,
+  "zScore": 0.85
+ },
+ {
+  "id": "ab-05",
+  "videoId": "yt-ep-113",
+  "element": "thumbnail",
+  "startDate": "2026-09-01",
+  "endDate": "2026-09-15",
+  "variants": [
+   {
+    "id": "A",
+    "label": "Text on dark background",
+    "impressions": 64500,
+    "clicks": 2840,
+    "ctr": 0.044
+   },
+   {
+    "id": "B",
+    "label": "Guest holding a prop",
+    "impressions": 64500,
+    "clicks": 2526,
+    "ctr": 0.0392
+   }
+  ],
+  "winner": "A",
+  "zScore": 4.38
+ },
+ {
+  "id": "ab-06",
+  "videoId": "yt-ep-119",
+  "element": "title",
+  "startDate": "2026-09-22",
+  "endDate": "2026-10-06",
+  "variants": [
+   {
+    "id": "A",
+    "label": "Kerja sambil ngurus keluarga",
+    "impressions": 52000,
+    "clicks": 2267,
+    "ctr": 0.0436
+   },
+   {
+    "id": "B",
+    "label": "Kerja sambil ngurus keluarga? Kata HR",
+    "impressions": 52000,
+    "clicks": 2293,
+    "ctr": 0.0441
+   }
+  ],
+  "winner": null,
+  "zScore": 0.39
+ },
+ {
+  "id": "ab-07",
+  "videoId": "yt-ep-125",
+  "element": "thumbnail",
+  "startDate": "2026-10-13",
+  "endDate": "2026-10-27",
+  "variants": [
+   {
+    "id": "A",
+    "label": "Text on dark background",
+    "impressions": 127000,
+    "clicks": 8216,
+    "ctr": 0.0647
+   },
+   {
+    "id": "B",
+    "label": "Guest holding a prop",
+    "impressions": 127000,
+    "clicks": 6635,
+    "ctr": 0.0522
+   }
+  ],
+  "winner": "A",
+  "zScore": 13.37
+ },
+ {
+  "id": "ab-08",
+  "videoId": "yt-ep-131",
+  "element": "title",
+  "startDate": "2026-11-03",
+  "endDate": "2026-11-17",
+  "variants": [
+   {
+    "id": "A",
+    "label": "Hidup sendiri di Jakarta",
+    "impressions": 118500,
+    "clicks": 6087,
+    "ctr": 0.0514
+   },
+   {
+    "id": "B",
+    "label": "Hidup sendiri di Jakarta? Ini jawabannya",
+    "impressions": 118500,
+    "clicks": 7480,
+    "ctr": 0.0631
+   }
+  ],
+  "winner": "B",
+  "zScore": 12.32
+ }
+]

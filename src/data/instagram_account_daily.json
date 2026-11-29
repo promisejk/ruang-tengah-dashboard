@@ -1,0 +1,1466 @@
+[
+ {
+  "date": "2026-06-01",
+  "followersGained": 47,
+  "followersLost": 18,
+  "followers": 40029,
+  "reach": 19632,
+  "profileVisits": 398
+ },
+ {
+  "date": "2026-06-02",
+  "followersGained": 181,
+  "followersLost": 24,
+  "followers": 40186,
+  "reach": 29681,
+  "profileVisits": 620
+ },
+ {
+  "date": "2026-06-03",
+  "followersGained": 106,
+  "followersLost": 17,
+  "followers": 40275,
+  "reach": 19369,
+  "profileVisits": 431
+ },
+ {
+  "date": "2026-06-04",
+  "followersGained": 39,
+  "followersLost": 14,
+  "followers": 40300,
+  "reach": 18337,
+  "profileVisits": 428
+ },
+ {
+  "date": "2026-06-05",
+  "followersGained": 20,
+  "followersLost": 10,
+  "followers": 40310,
+  "reach": 18898,
+  "profileVisits": 383
+ },
+ {
+  "date": "2026-06-06",
+  "followersGained": 57,
+  "followersLost": 10,
+  "followers": 40357,
+  "reach": 17461,
+  "profileVisits": 373
+ },
+ {
+  "date": "2026-06-07",
+  "followersGained": 72,
+  "followersLost": 18,
+  "followers": 40411,
+  "reach": 17568,
+  "profileVisits": 379
+ },
+ {
+  "date": "2026-06-08",
+  "followersGained": 58,
+  "followersLost": 15,
+  "followers": 40454,
+  "reach": 18997,
+  "profileVisits": 423
+ },
+ {
+  "date": "2026-06-09",
+  "followersGained": 54,
+  "followersLost": 10,
+  "followers": 40498,
+  "reach": 15903,
+  "profileVisits": 361
+ },
+ {
+  "date": "2026-06-10",
+  "followersGained": 55,
+  "followersLost": 11,
+  "followers": 40542,
+  "reach": 17319,
+  "profileVisits": 359
+ },
+ {
+  "date": "2026-06-11",
+  "followersGained": 54,
+  "followersLost": 13,
+  "followers": 40583,
+  "reach": 12050,
+  "profileVisits": 224
+ },
+ {
+  "date": "2026-06-12",
+  "followersGained": 40,
+  "followersLost": 11,
+  "followers": 40612,
+  "reach": 19514,
+  "profileVisits": 416
+ },
+ {
+  "date": "2026-06-13",
+  "followersGained": 26,
+  "followersLost": 13,
+  "followers": 40625,
+  "reach": 14595,
+  "profileVisits": 316
+ },
+ {
+  "date": "2026-06-14",
+  "followersGained": 14,
+  "followersLost": 12,
+  "followers": 40627,
+  "reach": 11224,
+  "profileVisits": 265
+ },
+ {
+  "date": "2026-06-15",
+  "followersGained": 14,
+  "followersLost": 8,
+  "followers": 40633,
+  "reach": 13133,
+  "profileVisits": 328
+ },
+ {
+  "date": "2026-06-16",
+  "followersGained": 43,
+  "followersLost": 11,
+  "followers": 40665,
+  "reach": 12993,
+  "profileVisits": 271
+ },
+ {
+  "date": "2026-06-17",
+  "followersGained": 145,
+  "followersLost": 20,
+  "followers": 40790,
+  "reach": 27964,
+  "profileVisits": 613
+ },
+ {
+  "date": "2026-06-18",
+  "followersGained": 68,
+  "followersLost": 13,
+  "followers": 40845,
+  "reach": 16047,
+  "profileVisits": 352
+ },
+ {
+  "date": "2026-06-19",
+  "followersGained": 69,
+  "followersLost": 23,
+  "followers": 40891,
+  "reach": 18704,
+  "profileVisits": 509
+ },
+ {
+  "date": "2026-06-20",
+  "followersGained": 32,
+  "followersLost": 10,
+  "followers": 40913,
+  "reach": 18153,
+  "profileVisits": 443
+ },
+ {
+  "date": "2026-06-21",
+  "followersGained": 85,
+  "followersLost": 18,
+  "followers": 40980,
+  "reach": 12736,
+  "profileVisits": 242
+ },
+ {
+  "date": "2026-06-22",
+  "followersGained": 58,
+  "followersLost": 10,
+  "followers": 41028,
+  "reach": 13382,
+  "profileVisits": 292
+ },
+ {
+  "date": "2026-06-23",
+  "followersGained": 96,
+  "followersLost": 20,
+  "followers": 41104,
+  "reach": 19863,
+  "profileVisits": 446
+ },
+ {
+  "date": "2026-06-24",
+  "followersGained": 47,
+  "followersLost": 11,
+  "followers": 41140,
+  "reach": 14488,
+  "profileVisits": 312
+ },
+ {
+  "date": "2026-06-25",
+  "followersGained": 84,
+  "followersLost": 17,
+  "followers": 41207,
+  "reach": 21204,
+  "profileVisits": 463
+ },
+ {
+  "date": "2026-06-26",
+  "followersGained": 54,
+  "followersLost": 10,
+  "followers": 41251,
+  "reach": 15586,
+  "profileVisits": 391
+ },
+ {
+  "date": "2026-06-27",
+  "followersGained": 49,
+  "followersLost": 10,
+  "followers": 41290,
+  "reach": 14851,
+  "profileVisits": 303
+ },
+ {
+  "date": "2026-06-28",
+  "followersGained": 29,
+  "followersLost": 6,
+  "followers": 41313,
+  "reach": 17049,
+  "profileVisits": 347
+ },
+ {
+  "date": "2026-06-29",
+  "followersGained": 20,
+  "followersLost": 12,
+  "followers": 41321,
+  "reach": 13732,
+  "profileVisits": 298
+ },
+ {
+  "date": "2026-06-30",
+  "followersGained": 67,
+  "followersLost": 17,
+  "followers": 41371,
+  "reach": 18053,
+  "profileVisits": 343
+ },
+ {
+  "date": "2026-07-01",
+  "followersGained": 37,
+  "followersLost": 14,
+  "followers": 41394,
+  "reach": 16541,
+  "profileVisits": 335
+ },
+ {
+  "date": "2026-07-02",
+  "followersGained": 134,
+  "followersLost": 18,
+  "followers": 41510,
+  "reach": 25619,
+  "profileVisits": 500
+ },
+ {
+  "date": "2026-07-03",
+  "followersGained": 79,
+  "followersLost": 21,
+  "followers": 41568,
+  "reach": 15631,
+  "profileVisits": 384
+ },
+ {
+  "date": "2026-07-04",
+  "followersGained": 120,
+  "followersLost": 16,
+  "followers": 41672,
+  "reach": 24895,
+  "profileVisits": 536
+ },
+ {
+  "date": "2026-07-05",
+  "followersGained": 84,
+  "followersLost": 15,
+  "followers": 41741,
+  "reach": 14446,
+  "profileVisits": 320
+ },
+ {
+  "date": "2026-07-06",
+  "followersGained": 58,
+  "followersLost": 16,
+  "followers": 41783,
+  "reach": 16728,
+  "profileVisits": 460
+ },
+ {
+  "date": "2026-07-07",
+  "followersGained": 35,
+  "followersLost": 13,
+  "followers": 41805,
+  "reach": 16268,
+  "profileVisits": 323
+ },
+ {
+  "date": "2026-07-08",
+  "followersGained": 51,
+  "followersLost": 14,
+  "followers": 41842,
+  "reach": 21128,
+  "profileVisits": 450
+ },
+ {
+  "date": "2026-07-09",
+  "followersGained": 29,
+  "followersLost": 8,
+  "followers": 41863,
+  "reach": 14756,
+  "profileVisits": 422
+ },
+ {
+  "date": "2026-07-10",
+  "followersGained": 80,
+  "followersLost": 14,
+  "followers": 41929,
+  "reach": 14040,
+  "profileVisits": 278
+ },
+ {
+  "date": "2026-07-11",
+  "followersGained": 86,
+  "followersLost": 16,
+  "followers": 41999,
+  "reach": 17633,
+  "profileVisits": 465
+ },
+ {
+  "date": "2026-07-12",
+  "followersGained": 47,
+  "followersLost": 13,
+  "followers": 42033,
+  "reach": 19198,
+  "profileVisits": 426
+ },
+ {
+  "date": "2026-07-13",
+  "followersGained": 48,
+  "followersLost": 15,
+  "followers": 42066,
+  "reach": 14543,
+  "profileVisits": 346
+ },
+ {
+  "date": "2026-07-14",
+  "followersGained": 53,
+  "followersLost": 13,
+  "followers": 42106,
+  "reach": 15212,
+  "profileVisits": 343
+ },
+ {
+  "date": "2026-07-15",
+  "followersGained": 37,
+  "followersLost": 14,
+  "followers": 42129,
+  "reach": 15053,
+  "profileVisits": 355
+ },
+ {
+  "date": "2026-07-16",
+  "followersGained": 25,
+  "followersLost": 9,
+  "followers": 42145,
+  "reach": 20874,
+  "profileVisits": 428
+ },
+ {
+  "date": "2026-07-17",
+  "followersGained": 117,
+  "followersLost": 21,
+  "followers": 42241,
+  "reach": 27486,
+  "profileVisits": 597
+ },
+ {
+  "date": "2026-07-18",
+  "followersGained": 116,
+  "followersLost": 24,
+  "followers": 42333,
+  "reach": 23722,
+  "profileVisits": 618
+ },
+ {
+  "date": "2026-07-19",
+  "followersGained": 63,
+  "followersLost": 12,
+  "followers": 42384,
+  "reach": 18470,
+  "profileVisits": 397
+ },
+ {
+  "date": "2026-07-20",
+  "followersGained": 67,
+  "followersLost": 17,
+  "followers": 42434,
+  "reach": 22023,
+  "profileVisits": 515
+ },
+ {
+  "date": "2026-07-21",
+  "followersGained": 53,
+  "followersLost": 15,
+  "followers": 42472,
+  "reach": 23089,
+  "profileVisits": 535
+ },
+ {
+  "date": "2026-07-22",
+  "followersGained": 60,
+  "followersLost": 16,
+  "followers": 42516,
+  "reach": 19664,
+  "profileVisits": 454
+ },
+ {
+  "date": "2026-07-23",
+  "followersGained": 33,
+  "followersLost": 12,
+  "followers": 42537,
+  "reach": 14077,
+  "profileVisits": 278
+ },
+ {
+  "date": "2026-07-24",
+  "followersGained": 18,
+  "followersLost": 12,
+  "followers": 42543,
+  "reach": 13177,
+  "profileVisits": 306
+ },
+ {
+  "date": "2026-07-25",
+  "followersGained": 75,
+  "followersLost": 13,
+  "followers": 42605,
+  "reach": 22890,
+  "profileVisits": 428
+ },
+ {
+  "date": "2026-07-26",
+  "followersGained": 71,
+  "followersLost": 12,
+  "followers": 42664,
+  "reach": 18650,
+  "profileVisits": 435
+ },
+ {
+  "date": "2026-07-27",
+  "followersGained": 37,
+  "followersLost": 10,
+  "followers": 42691,
+  "reach": 11550,
+  "profileVisits": 272
+ },
+ {
+  "date": "2026-07-28",
+  "followersGained": 24,
+  "followersLost": 9,
+  "followers": 42706,
+  "reach": 15830,
+  "profileVisits": 330
+ },
+ {
+  "date": "2026-07-29",
+  "followersGained": 40,
+  "followersLost": 10,
+  "followers": 42736,
+  "reach": 11425,
+  "profileVisits": 249
+ },
+ {
+  "date": "2026-07-30",
+  "followersGained": 72,
+  "followersLost": 19,
+  "followers": 42789,
+  "reach": 25751,
+  "profileVisits": 492
+ },
+ {
+  "date": "2026-07-31",
+  "followersGained": 38,
+  "followersLost": 16,
+  "followers": 42811,
+  "reach": 12766,
+  "profileVisits": 293
+ },
+ {
+  "date": "2026-08-01",
+  "followersGained": 44,
+  "followersLost": 12,
+  "followers": 42843,
+  "reach": 10658,
+  "profileVisits": 241
+ },
+ {
+  "date": "2026-08-02",
+  "followersGained": 170,
+  "followersLost": 18,
+  "followers": 42995,
+  "reach": 41050,
+  "profileVisits": 915
+ },
+ {
+  "date": "2026-08-03",
+  "followersGained": 128,
+  "followersLost": 20,
+  "followers": 43103,
+  "reach": 29492,
+  "profileVisits": 646
+ },
+ {
+  "date": "2026-08-04",
+  "followersGained": 67,
+  "followersLost": 15,
+  "followers": 43155,
+  "reach": 27849,
+  "profileVisits": 723
+ },
+ {
+  "date": "2026-08-05",
+  "followersGained": 53,
+  "followersLost": 15,
+  "followers": 43193,
+  "reach": 17194,
+  "profileVisits": 451
+ },
+ {
+  "date": "2026-08-06",
+  "followersGained": 30,
+  "followersLost": 13,
+  "followers": 43210,
+  "reach": 10463,
+  "profileVisits": 249
+ },
+ {
+  "date": "2026-08-07",
+  "followersGained": 17,
+  "followersLost": 16,
+  "followers": 43211,
+  "reach": 8525,
+  "profileVisits": 157
+ },
+ {
+  "date": "2026-08-08",
+  "followersGained": 88,
+  "followersLost": 16,
+  "followers": 43283,
+  "reach": 31088,
+  "profileVisits": 643
+ },
+ {
+  "date": "2026-08-09",
+  "followersGained": 134,
+  "followersLost": 21,
+  "followers": 43396,
+  "reach": 26392,
+  "profileVisits": 598
+ },
+ {
+  "date": "2026-08-10",
+  "followersGained": 118,
+  "followersLost": 19,
+  "followers": 43495,
+  "reach": 21141,
+  "profileVisits": 477
+ },
+ {
+  "date": "2026-08-11",
+  "followersGained": 99,
+  "followersLost": 11,
+  "followers": 43583,
+  "reach": 27050,
+  "profileVisits": 660
+ },
+ {
+  "date": "2026-08-12",
+  "followersGained": 46,
+  "followersLost": 12,
+  "followers": 43617,
+  "reach": 18761,
+  "profileVisits": 398
+ },
+ {
+  "date": "2026-08-13",
+  "followersGained": 20,
+  "followersLost": 12,
+  "followers": 43625,
+  "reach": 8786,
+  "profileVisits": 187
+ },
+ {
+  "date": "2026-08-14",
+  "followersGained": 774,
+  "followersLost": 84,
+  "followers": 44315,
+  "reach": 86183,
+  "profileVisits": 1835
+ },
+ {
+  "date": "2026-08-15",
+  "followersGained": 558,
+  "followersLost": 68,
+  "followers": 44805,
+  "reach": 68179,
+  "profileVisits": 1433
+ },
+ {
+  "date": "2026-08-16",
+  "followersGained": 244,
+  "followersLost": 32,
+  "followers": 45017,
+  "reach": 44643,
+  "profileVisits": 970
+ },
+ {
+  "date": "2026-08-17",
+  "followersGained": 97,
+  "followersLost": 11,
+  "followers": 45103,
+  "reach": 21954,
+  "profileVisits": 547
+ },
+ {
+  "date": "2026-08-18",
+  "followersGained": 45,
+  "followersLost": 9,
+  "followers": 45139,
+  "reach": 22064,
+  "profileVisits": 538
+ },
+ {
+  "date": "2026-08-19",
+  "followersGained": 231,
+  "followersLost": 33,
+  "followers": 45337,
+  "reach": 46609,
+  "profileVisits": 1050
+ },
+ {
+  "date": "2026-08-20",
+  "followersGained": 253,
+  "followersLost": 31,
+  "followers": 45559,
+  "reach": 37591,
+  "profileVisits": 914
+ },
+ {
+  "date": "2026-08-21",
+  "followersGained": 116,
+  "followersLost": 22,
+  "followers": 45653,
+  "reach": 30054,
+  "profileVisits": 652
+ },
+ {
+  "date": "2026-08-22",
+  "followersGained": 42,
+  "followersLost": 16,
+  "followers": 45679,
+  "reach": 17376,
+  "profileVisits": 358
+ },
+ {
+  "date": "2026-08-23",
+  "followersGained": 99,
+  "followersLost": 18,
+  "followers": 45760,
+  "reach": 17370,
+  "profileVisits": 373
+ },
+ {
+  "date": "2026-08-24",
+  "followersGained": 64,
+  "followersLost": 15,
+  "followers": 45809,
+  "reach": 18340,
+  "profileVisits": 333
+ },
+ {
+  "date": "2026-08-25",
+  "followersGained": 31,
+  "followersLost": 12,
+  "followers": 45828,
+  "reach": 12650,
+  "profileVisits": 264
+ },
+ {
+  "date": "2026-08-26",
+  "followersGained": 100,
+  "followersLost": 16,
+  "followers": 45912,
+  "reach": 27188,
+  "profileVisits": 601
+ },
+ {
+  "date": "2026-08-27",
+  "followersGained": 87,
+  "followersLost": 21,
+  "followers": 45978,
+  "reach": 22157,
+  "profileVisits": 489
+ },
+ {
+  "date": "2026-08-28",
+  "followersGained": 92,
+  "followersLost": 16,
+  "followers": 46054,
+  "reach": 26150,
+  "profileVisits": 547
+ },
+ {
+  "date": "2026-08-29",
+  "followersGained": 39,
+  "followersLost": 9,
+  "followers": 46084,
+  "reach": 15345,
+  "profileVisits": 304
+ },
+ {
+  "date": "2026-08-30",
+  "followersGained": 58,
+  "followersLost": 11,
+  "followers": 46131,
+  "reach": 17923,
+  "profileVisits": 375
+ },
+ {
+  "date": "2026-08-31",
+  "followersGained": 131,
+  "followersLost": 25,
+  "followers": 46237,
+  "reach": 23270,
+  "profileVisits": 545
+ },
+ {
+  "date": "2026-09-01",
+  "followersGained": 121,
+  "followersLost": 16,
+  "followers": 46342,
+  "reach": 26649,
+  "profileVisits": 628
+ },
+ {
+  "date": "2026-09-02",
+  "followersGained": 63,
+  "followersLost": 13,
+  "followers": 46392,
+  "reach": 27655,
+  "profileVisits": 529
+ },
+ {
+  "date": "2026-09-03",
+  "followersGained": 63,
+  "followersLost": 14,
+  "followers": 46441,
+  "reach": 16148,
+  "profileVisits": 368
+ },
+ {
+  "date": "2026-09-04",
+  "followersGained": 84,
+  "followersLost": 23,
+  "followers": 46502,
+  "reach": 25012,
+  "profileVisits": 568
+ },
+ {
+  "date": "2026-09-05",
+  "followersGained": 41,
+  "followersLost": 16,
+  "followers": 46527,
+  "reach": 23776,
+  "profileVisits": 508
+ },
+ {
+  "date": "2026-09-06",
+  "followersGained": 21,
+  "followersLost": 11,
+  "followers": 46537,
+  "reach": 12880,
+  "profileVisits": 350
+ },
+ {
+  "date": "2026-09-07",
+  "followersGained": 24,
+  "followersLost": 13,
+  "followers": 46548,
+  "reach": 18257,
+  "profileVisits": 474
+ },
+ {
+  "date": "2026-09-08",
+  "followersGained": 184,
+  "followersLost": 26,
+  "followers": 46706,
+  "reach": 32050,
+  "profileVisits": 716
+ },
+ {
+  "date": "2026-09-09",
+  "followersGained": 151,
+  "followersLost": 24,
+  "followers": 46833,
+  "reach": 31160,
+  "profileVisits": 575
+ },
+ {
+  "date": "2026-09-10",
+  "followersGained": 132,
+  "followersLost": 20,
+  "followers": 46945,
+  "reach": 24584,
+  "profileVisits": 553
+ },
+ {
+  "date": "2026-09-11",
+  "followersGained": 47,
+  "followersLost": 10,
+  "followers": 46982,
+  "reach": 14382,
+  "profileVisits": 291
+ },
+ {
+  "date": "2026-09-12",
+  "followersGained": 43,
+  "followersLost": 18,
+  "followers": 47007,
+  "reach": 22963,
+  "profileVisits": 499
+ },
+ {
+  "date": "2026-09-13",
+  "followersGained": 83,
+  "followersLost": 18,
+  "followers": 47072,
+  "reach": 19974,
+  "profileVisits": 490
+ },
+ {
+  "date": "2026-09-14",
+  "followersGained": 54,
+  "followersLost": 12,
+  "followers": 47114,
+  "reach": 20810,
+  "profileVisits": 423
+ },
+ {
+  "date": "2026-09-15",
+  "followersGained": 65,
+  "followersLost": 13,
+  "followers": 47166,
+  "reach": 16944,
+  "profileVisits": 387
+ },
+ {
+  "date": "2026-09-16",
+  "followersGained": 133,
+  "followersLost": 19,
+  "followers": 47280,
+  "reach": 27091,
+  "profileVisits": 561
+ },
+ {
+  "date": "2026-09-17",
+  "followersGained": 70,
+  "followersLost": 13,
+  "followers": 47337,
+  "reach": 23324,
+  "profileVisits": 492
+ },
+ {
+  "date": "2026-09-18",
+  "followersGained": 92,
+  "followersLost": 21,
+  "followers": 47408,
+  "reach": 21840,
+  "profileVisits": 513
+ },
+ {
+  "date": "2026-09-19",
+  "followersGained": 42,
+  "followersLost": 14,
+  "followers": 47436,
+  "reach": 16858,
+  "profileVisits": 356
+ },
+ {
+  "date": "2026-09-20",
+  "followersGained": 31,
+  "followersLost": 6,
+  "followers": 47461,
+  "reach": 21264,
+  "profileVisits": 405
+ },
+ {
+  "date": "2026-09-21",
+  "followersGained": 18,
+  "followersLost": 11,
+  "followers": 47468,
+  "reach": 10047,
+  "profileVisits": 215
+ },
+ {
+  "date": "2026-09-22",
+  "followersGained": 15,
+  "followersLost": 11,
+  "followers": 47472,
+  "reach": 18198,
+  "profileVisits": 407
+ },
+ {
+  "date": "2026-09-23",
+  "followersGained": 78,
+  "followersLost": 16,
+  "followers": 47534,
+  "reach": 18616,
+  "profileVisits": 490
+ },
+ {
+  "date": "2026-09-24",
+  "followersGained": 86,
+  "followersLost": 16,
+  "followers": 47604,
+  "reach": 23769,
+  "profileVisits": 490
+ },
+ {
+  "date": "2026-09-25",
+  "followersGained": 187,
+  "followersLost": 29,
+  "followers": 47762,
+  "reach": 26019,
+  "profileVisits": 625
+ },
+ {
+  "date": "2026-09-26",
+  "followersGained": 131,
+  "followersLost": 21,
+  "followers": 47872,
+  "reach": 19690,
+  "profileVisits": 464
+ },
+ {
+  "date": "2026-09-27",
+  "followersGained": 59,
+  "followersLost": 16,
+  "followers": 47915,
+  "reach": 24503,
+  "profileVisits": 548
+ },
+ {
+  "date": "2026-09-28",
+  "followersGained": 92,
+  "followersLost": 15,
+  "followers": 47992,
+  "reach": 18470,
+  "profileVisits": 441
+ },
+ {
+  "date": "2026-09-29",
+  "followersGained": 107,
+  "followersLost": 16,
+  "followers": 48083,
+  "reach": 21068,
+  "profileVisits": 379
+ },
+ {
+  "date": "2026-09-30",
+  "followersGained": 58,
+  "followersLost": 15,
+  "followers": 48126,
+  "reach": 21536,
+  "profileVisits": 425
+ },
+ {
+  "date": "2026-10-01",
+  "followersGained": 34,
+  "followersLost": 10,
+  "followers": 48150,
+  "reach": 15537,
+  "profileVisits": 368
+ },
+ {
+  "date": "2026-10-02",
+  "followersGained": 62,
+  "followersLost": 8,
+  "followers": 48204,
+  "reach": 28863,
+  "profileVisits": 719
+ },
+ {
+  "date": "2026-10-03",
+  "followersGained": 98,
+  "followersLost": 12,
+  "followers": 48290,
+  "reach": 22440,
+  "profileVisits": 478
+ },
+ {
+  "date": "2026-10-04",
+  "followersGained": 62,
+  "followersLost": 17,
+  "followers": 48335,
+  "reach": 14355,
+  "profileVisits": 317
+ },
+ {
+  "date": "2026-10-05",
+  "followersGained": 27,
+  "followersLost": 10,
+  "followers": 48352,
+  "reach": 14025,
+  "profileVisits": 350
+ },
+ {
+  "date": "2026-10-06",
+  "followersGained": 118,
+  "followersLost": 21,
+  "followers": 48449,
+  "reach": 21556,
+  "profileVisits": 443
+ },
+ {
+  "date": "2026-10-07",
+  "followersGained": 109,
+  "followersLost": 13,
+  "followers": 48545,
+  "reach": 29562,
+  "profileVisits": 587
+ },
+ {
+  "date": "2026-10-08",
+  "followersGained": 64,
+  "followersLost": 10,
+  "followers": 48599,
+  "reach": 22646,
+  "profileVisits": 619
+ },
+ {
+  "date": "2026-10-09",
+  "followersGained": 61,
+  "followersLost": 12,
+  "followers": 48648,
+  "reach": 27392,
+  "profileVisits": 553
+ },
+ {
+  "date": "2026-10-10",
+  "followersGained": 87,
+  "followersLost": 19,
+  "followers": 48716,
+  "reach": 23001,
+  "profileVisits": 521
+ },
+ {
+  "date": "2026-10-11",
+  "followersGained": 51,
+  "followersLost": 13,
+  "followers": 48754,
+  "reach": 20065,
+  "profileVisits": 422
+ },
+ {
+  "date": "2026-10-12",
+  "followersGained": 33,
+  "followersLost": 9,
+  "followers": 48778,
+  "reach": 15581,
+  "profileVisits": 369
+ },
+ {
+  "date": "2026-10-13",
+  "followersGained": 59,
+  "followersLost": 12,
+  "followers": 48825,
+  "reach": 16315,
+  "profileVisits": 388
+ },
+ {
+  "date": "2026-10-14",
+  "followersGained": 39,
+  "followersLost": 8,
+  "followers": 48856,
+  "reach": 14729,
+  "profileVisits": 336
+ },
+ {
+  "date": "2026-10-15",
+  "followersGained": 23,
+  "followersLost": 7,
+  "followers": 48872,
+  "reach": 11747,
+  "profileVisits": 303
+ },
+ {
+  "date": "2026-10-16",
+  "followersGained": 120,
+  "followersLost": 25,
+  "followers": 48967,
+  "reach": 33722,
+  "profileVisits": 724
+ },
+ {
+  "date": "2026-10-17",
+  "followersGained": 112,
+  "followersLost": 21,
+  "followers": 49058,
+  "reach": 19688,
+  "profileVisits": 410
+ },
+ {
+  "date": "2026-10-18",
+  "followersGained": 106,
+  "followersLost": 18,
+  "followers": 49146,
+  "reach": 29771,
+  "profileVisits": 688
+ },
+ {
+  "date": "2026-10-19",
+  "followersGained": 49,
+  "followersLost": 11,
+  "followers": 49184,
+  "reach": 15255,
+  "profileVisits": 377
+ },
+ {
+  "date": "2026-10-20",
+  "followersGained": 94,
+  "followersLost": 13,
+  "followers": 49265,
+  "reach": 27231,
+  "profileVisits": 510
+ },
+ {
+  "date": "2026-10-21",
+  "followersGained": 66,
+  "followersLost": 18,
+  "followers": 49313,
+  "reach": 19852,
+  "profileVisits": 416
+ },
+ {
+  "date": "2026-10-22",
+  "followersGained": 38,
+  "followersLost": 9,
+  "followers": 49342,
+  "reach": 19249,
+  "profileVisits": 416
+ },
+ {
+  "date": "2026-10-23",
+  "followersGained": 59,
+  "followersLost": 13,
+  "followers": 49388,
+  "reach": 28810,
+  "profileVisits": 614
+ },
+ {
+  "date": "2026-10-24",
+  "followersGained": 32,
+  "followersLost": 10,
+  "followers": 49410,
+  "reach": 16801,
+  "profileVisits": 333
+ },
+ {
+  "date": "2026-10-25",
+  "followersGained": 49,
+  "followersLost": 12,
+  "followers": 49447,
+  "reach": 15942,
+  "profileVisits": 326
+ },
+ {
+  "date": "2026-10-26",
+  "followersGained": 31,
+  "followersLost": 10,
+  "followers": 49468,
+  "reach": 14981,
+  "profileVisits": 376
+ },
+ {
+  "date": "2026-10-27",
+  "followersGained": 26,
+  "followersLost": 9,
+  "followers": 49485,
+  "reach": 22869,
+  "profileVisits": 531
+ },
+ {
+  "date": "2026-10-28",
+  "followersGained": 43,
+  "followersLost": 12,
+  "followers": 49516,
+  "reach": 20993,
+  "profileVisits": 458
+ },
+ {
+  "date": "2026-10-29",
+  "followersGained": 46,
+  "followersLost": 8,
+  "followers": 49554,
+  "reach": 21296,
+  "profileVisits": 464
+ },
+ {
+  "date": "2026-10-30",
+  "followersGained": 64,
+  "followersLost": 20,
+  "followers": 49598,
+  "reach": 27849,
+  "profileVisits": 566
+ },
+ {
+  "date": "2026-10-31",
+  "followersGained": 105,
+  "followersLost": 14,
+  "followers": 49689,
+  "reach": 30698,
+  "profileVisits": 649
+ },
+ {
+  "date": "2026-11-01",
+  "followersGained": 65,
+  "followersLost": 15,
+  "followers": 49739,
+  "reach": 20292,
+  "profileVisits": 380
+ },
+ {
+  "date": "2026-11-02",
+  "followersGained": 100,
+  "followersLost": 19,
+  "followers": 49820,
+  "reach": 20874,
+  "profileVisits": 457
+ },
+ {
+  "date": "2026-11-03",
+  "followersGained": 141,
+  "followersLost": 22,
+  "followers": 49939,
+  "reach": 30011,
+  "profileVisits": 632
+ },
+ {
+  "date": "2026-11-04",
+  "followersGained": 59,
+  "followersLost": 15,
+  "followers": 49983,
+  "reach": 20780,
+  "profileVisits": 456
+ },
+ {
+  "date": "2026-11-05",
+  "followersGained": 32,
+  "followersLost": 8,
+  "followers": 50007,
+  "reach": 9837,
+  "profileVisits": 227
+ },
+ {
+  "date": "2026-11-06",
+  "followersGained": 85,
+  "followersLost": 15,
+  "followers": 50077,
+  "reach": 17604,
+  "profileVisits": 382
+ },
+ {
+  "date": "2026-11-07",
+  "followersGained": 60,
+  "followersLost": 17,
+  "followers": 50120,
+  "reach": 20930,
+  "profileVisits": 363
+ },
+ {
+  "date": "2026-11-08",
+  "followersGained": 86,
+  "followersLost": 18,
+  "followers": 50188,
+  "reach": 25488,
+  "profileVisits": 511
+ },
+ {
+  "date": "2026-11-09",
+  "followersGained": 45,
+  "followersLost": 13,
+  "followers": 50220,
+  "reach": 13063,
+  "profileVisits": 265
+ },
+ {
+  "date": "2026-11-10",
+  "followersGained": 99,
+  "followersLost": 17,
+  "followers": 50302,
+  "reach": 23625,
+  "profileVisits": 477
+ },
+ {
+  "date": "2026-11-11",
+  "followersGained": 53,
+  "followersLost": 17,
+  "followers": 50338,
+  "reach": 17891,
+  "profileVisits": 341
+ },
+ {
+  "date": "2026-11-12",
+  "followersGained": 32,
+  "followersLost": 10,
+  "followers": 50360,
+  "reach": 17184,
+  "profileVisits": 383
+ },
+ {
+  "date": "2026-11-13",
+  "followersGained": 97,
+  "followersLost": 18,
+  "followers": 50439,
+  "reach": 30165,
+  "profileVisits": 618
+ },
+ {
+  "date": "2026-11-14",
+  "followersGained": 112,
+  "followersLost": 23,
+  "followers": 50528,
+  "reach": 36245,
+  "profileVisits": 939
+ },
+ {
+  "date": "2026-11-15",
+  "followersGained": 125,
+  "followersLost": 17,
+  "followers": 50636,
+  "reach": 26393,
+  "profileVisits": 640
+ },
+ {
+  "date": "2026-11-16",
+  "followersGained": 193,
+  "followersLost": 29,
+  "followers": 50800,
+  "reach": 31632,
+  "profileVisits": 706
+ },
+ {
+  "date": "2026-11-17",
+  "followersGained": 91,
+  "followersLost": 17,
+  "followers": 50874,
+  "reach": 25443,
+  "profileVisits": 568
+ },
+ {
+  "date": "2026-11-18",
+  "followersGained": 33,
+  "followersLost": 8,
+  "followers": 50899,
+  "reach": 19376,
+  "profileVisits": 429
+ },
+ {
+  "date": "2026-11-19",
+  "followersGained": 119,
+  "followersLost": 22,
+  "followers": 50996,
+  "reach": 21880,
+  "profileVisits": 459
+ },
+ {
+  "date": "2026-11-20",
+  "followersGained": 54,
+  "followersLost": 12,
+  "followers": 51038,
+  "reach": 21693,
+  "profileVisits": 542
+ },
+ {
+  "date": "2026-11-21",
+  "followersGained": 159,
+  "followersLost": 25,
+  "followers": 51172,
+  "reach": 41251,
+  "profileVisits": 950
+ },
+ {
+  "date": "2026-11-22",
+  "followersGained": 202,
+  "followersLost": 32,
+  "followers": 51342,
+  "reach": 31078,
+  "profileVisits": 658
+ },
+ {
+  "date": "2026-11-23",
+  "followersGained": 93,
+  "followersLost": 18,
+  "followers": 51417,
+  "reach": 21187,
+  "profileVisits": 417
+ },
+ {
+  "date": "2026-11-24",
+  "followersGained": 32,
+  "followersLost": 12,
+  "followers": 51437,
+  "reach": 13813,
+  "profileVisits": 292
+ },
+ {
+  "date": "2026-11-25",
+  "followersGained": 91,
+  "followersLost": 18,
+  "followers": 51510,
+  "reach": 20581,
+  "profileVisits": 467
+ },
+ {
+  "date": "2026-11-26",
+  "followersGained": 175,
+  "followersLost": 31,
+  "followers": 51654,
+  "reach": 42689,
+  "profileVisits": 879
+ },
+ {
+  "date": "2026-11-27",
+  "followersGained": 112,
+  "followersLost": 18,
+  "followers": 51748,
+  "reach": 31146,
+  "profileVisits": 705
+ },
+ {
+  "date": "2026-11-28",
+  "followersGained": 126,
+  "followersLost": 19,
+  "followers": 51855,
+  "reach": 23546,
+  "profileVisits": 551
+ },
+ {
+  "date": "2026-11-29",
+  "followersGained": 58,
+  "followersLost": 10,
+  "followers": 51903,
+  "reach": 29813,
+  "profileVisits": 599
+ },
+ {
+  "date": "2026-11-30",
+  "followersGained": 72,
+  "followersLost": 18,
+  "followers": 51957,
+  "reach": 17641,
+  "profileVisits": 423
+ }
+]

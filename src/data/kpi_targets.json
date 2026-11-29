@@ -1,0 +1,44 @@
+[
+ {
+  "month": "2026-06",
+  "subscribers": 88600,
+  "youtubeViews": 1050000,
+  "igFollowers": 42000,
+  "igEngagementRate": 0.07
+ },
+ {
+  "month": "2026-07",
+  "subscribers": 92200,
+  "youtubeViews": 1100000,
+  "igFollowers": 44000,
+  "igEngagementRate": 0.07
+ },
+ {
+  "month": "2026-08",
+  "subscribers": 95800,
+  "youtubeViews": 1200000,
+  "igFollowers": 46000,
+  "igEngagementRate": 0.07
+ },
+ {
+  "month": "2026-09",
+  "subscribers": 99400,
+  "youtubeViews": 1350000,
+  "igFollowers": 48000,
+  "igEngagementRate": 0.07
+ },
+ {
+  "month": "2026-10",
+  "subscribers": 103000,
+  "youtubeViews": 1450000,
+  "igFollowers": 50000,
+  "igEngagementRate": 0.07
+ },
+ {
+  "month": "2026-11",
+  "subscribers": 106600,
+  "youtubeViews": 1500000,
+  "igFollowers": 52000,
+  "igEngagementRate": 0.07
+ }
+]

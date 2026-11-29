@@ -1,0 +1,65 @@
+[
+ {
+  "id": "plan-01",
+  "platform": "youtube",
+  "type": "episode",
+  "title": "Eps 139: Kerja sambil kuliah ft. Mega Puspita",
+  "scheduledAt": "2026-12-01T19:00:00+07:00",
+  "parentEpisodeId": null,
+  "status": "scheduled"
+ },
+ {
+  "id": "plan-02",
+  "platform": "instagram",
+  "type": "reel",
+  "title": "Teaser: Kerja sambil kuliah",
+  "scheduledAt": "2026-12-01T20:00:00+07:00",
+  "parentEpisodeId": null,
+  "status": "scheduled"
+ },
+ {
+  "id": "plan-03",
+  "platform": "youtube",
+  "type": "short",
+  "title": "HR jujur soal ini | Eps 139",
+  "scheduledAt": "2026-12-02T19:00:00+07:00",
+  "parentEpisodeId": null,
+  "status": "scheduled"
+ },
+ {
+  "id": "plan-04",
+  "platform": "instagram",
+  "type": "carousel",
+  "title": "5 takeaway dari Eps 139",
+  "scheduledAt": "2026-12-03T12:00:00+07:00",
+  "parentEpisodeId": null,
+  "status": "scheduled"
+ },
+ {
+  "id": "plan-05",
+  "platform": "instagram",
+  "type": "reel",
+  "title": "Momen paling relate: Kerja sambil kuliah",
+  "scheduledAt": "2026-12-03T20:00:00+07:00",
+  "parentEpisodeId": null,
+  "status": "scheduled"
+ },
+ {
+  "id": "plan-06",
+  "platform": "youtube",
+  "type": "episode",
+  "title": "Eps 140: Resolusi karier 2027 ft. Rangga Saputra",
+  "scheduledAt": "2026-12-04T19:00:00+07:00",
+  "parentEpisodeId": null,
+  "status": "scheduled"
+ },
+ {
+  "id": "plan-07",
+  "platform": "youtube",
+  "type": "short",
+  "title": "Jangan bilang ini pas interview | Eps 140",
+  "scheduledAt": "2026-12-05T20:00:00+07:00",
+  "parentEpisodeId": null,
+  "status": "scheduled"
+ }
+]
