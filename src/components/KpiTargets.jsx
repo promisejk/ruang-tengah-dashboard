@@ -1,30 +1,38 @@
+import { useState } from "react";
 import { Target } from "lucide-react";
+import { Segmented } from "./Form.jsx";
+import { REPORT_MONTHS } from "../lib/report.js";
 import StatusBadge from "./StatusBadge.jsx";
 import SectionLabel from "./SectionLabel.jsx";
 import FadeIn from "./FadeIn.jsx";
 import { channelDaily, igDaily, igPosts, kpiTargets } from "../lib/data.js";
 import { kpiMonth, hitRecord, monthOf } from "../lib/kpi.js";
-import { monthLabel, TODAY } from "../lib/dates.js";
+import { monthLabel, monthEnd, monthName, TODAY } from "../lib/dates.js";
 import { int, pct, compact } from "../lib/format.js";
 
 /*
-  KPI row at the top of Overview. Targets are monthly, so the row shows
-  the month the selected date range ends in. Every filter option ends on
-  30 Nov, so today that is always November.
+  KPI row at the top of Overview. Targets are monthly. The row starts on
+  the month the date filter ends in (November), and the month picker
+  looks back at June to October, using the same months as the report.
 */
+const MONTH_OPTIONS = REPORT_MONTHS.map((m) => ({ value: m, label: monthName(m).slice(0, 3) }));
 const DATA = { channelDaily, igDaily, igPosts, kpiTargets };
 const RECORD = hitRecord(DATA, TODAY);
 
 export default function KpiTargets({ rangeEnd }) {
-  const ym = monthOf(rangeEnd);
-  const kpis = kpiMonth(ym, rangeEnd, DATA);
+  const [picked, setPicked] = useState(null);
+  const ym = picked ?? monthOf(rangeEnd);
+  // A past month is judged on its full month; the current one up to the filter's end date
+  const asOf = ym === monthOf(rangeEnd) ? rangeEnd : monthEnd(ym);
+  const kpis = kpiMonth(ym, asOf, DATA);
   if (!kpis) return null;
   const complete = kpis[0].monthComplete;
   return (
     <section aria-label="KPI targets" className="mb-8">
-      <SectionLabel note={`${monthLabel(ym)}${complete ? "" : ", month to date"}. Targets are monthly, so this follows the month your date range ends in.`}>
-        KPI targets
-      </SectionLabel>
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+        <SectionLabel note={`${monthLabel(ym)}${complete ? "" : ", month to date"}. Targets are monthly.`}>KPI targets</SectionLabel>
+        <Segmented label="KPI month" options={MONTH_OPTIONS} value={ym} onChange={setPicked} />
+      </div>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {kpis.map((k, i) => (
           <FadeIn key={k.key} i={i}>
