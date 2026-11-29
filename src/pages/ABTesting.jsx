@@ -70,7 +70,7 @@ function TestCard({ test }) {
         </div>
         <StatusBadge status={test.status} />
       </div>
-      <div className={`grid gap-4 ${test.variants.length === 3 ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
+      <div className="grid gap-4 md:grid-cols-3">
         {test.variants.map((v) => (
           <Variant key={v.id} v={v} test={test} isWinner={test.winner === v.id} isLeader={running && leader.id === v.id} />
         ))}

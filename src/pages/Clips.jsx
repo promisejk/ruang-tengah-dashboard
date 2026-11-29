@@ -179,9 +179,15 @@ function ClipFitChart() {
   // dashed line clipped better than usual for this channel.
   const ratio = median(data.map((d) => d.x / d.y));
   const best = [...data].sort((a, b) => b.x / b.y - a.x / a.y)[0];
+  // Shared log range with clean 1-2-5 ticks (5k, 10k, 20k, 50k...)
   const lo = Math.min(...data.flatMap((d) => [d.x, d.y]));
   const hi = Math.max(...data.flatMap((d) => [d.x, d.y]));
-  const domain = [Math.pow(10, Math.floor(Math.log10(lo))), Math.pow(10, Math.ceil(Math.log10(hi)))];
+  const steps = [];
+  for (let p = 1e3; p <= 1e8; p *= 10) steps.push(p, 2 * p, 5 * p);
+  const domain = [steps.filter((t) => t <= lo).at(-1), steps.find((t) => t >= hi)];
+  const ticks = steps.filter((t) => t >= domain[0] && t <= domain[1]);
+  // Dashed line y = x / ratio, kept inside the plot area
+  const lineStart = Math.max(domain[0], domain[0] * ratio);
   return (
     <Card
       title={`${best.label.split(":")[0]} clips best: its clips got ${(best.x / best.y).toFixed(1)}x the episode's views, against ${ratio.toFixed(1)}x for a typical episode`}
@@ -191,12 +197,12 @@ function ClipFitChart() {
         <ResponsiveContainer width="100%" height="100%">
           <ScatterChart margin={{ top: 10, right: 16, bottom: 20, left: 4 }}>
             <CartesianGrid stroke={COLORS.line} />
-            <XAxis type="number" dataKey="x" scale="log" domain={domain} tickFormatter={compact} tick={{ fontSize: 11, fill: COLORS.muted }} tickLine={false}
+            <XAxis type="number" dataKey="x" scale="log" domain={domain} ticks={ticks} tickFormatter={compact} tick={{ fontSize: 11, fill: COLORS.muted }} tickLine={false}
               label={{ value: "Clip views (all clips of the episode)", position: "insideBottom", offset: -12, fontSize: 11, fill: COLORS.body }} />
-            <YAxis type="number" dataKey="y" scale="log" domain={domain} tickFormatter={compact} tick={{ fontSize: 11, fill: COLORS.muted }} tickLine={false} width={56}
+            <YAxis type="number" dataKey="y" scale="log" domain={domain} ticks={ticks} tickFormatter={compact} tick={{ fontSize: 11, fill: COLORS.muted }} tickLine={false} width={56}
               label={{ value: "Episode views", angle: -90, position: "insideLeft", offset: 10, fontSize: 11, fill: COLORS.body }} />
             <ZAxis range={[60, 60]} />
-            <ReferenceLine segment={[{ x: domain[0], y: domain[0] / ratio }, { x: domain[1], y: domain[1] / ratio }]} stroke={COLORS.grey2} strokeDasharray="5 4" ifOverflow="hidden" />
+            <ReferenceLine segment={[{ x: lineStart, y: lineStart / ratio }, { x: domain[1], y: domain[1] / ratio }]} stroke={COLORS.grey2} strokeDasharray="5 4" ifOverflow="hidden" />
             <Tooltip
               cursor={{ strokeDasharray: "3 3", stroke: COLORS.grey3 }}
               content={({ active, payload }) =>

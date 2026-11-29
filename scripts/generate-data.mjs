@@ -594,9 +594,19 @@ const TITLE_STYLES = {
   number: (t) => `3 hal soal ${t.replace(/\?$/, "").replace(/^./, (c) => c.toLowerCase())}`,
   quote: (t) => `"Gue nyesel nggak tahu dari dulu": ${t.replace(/\?$/, "")}`,
 };
+// Short thumbnail text: the topic up to its first filler word ("Burnout di
+// umur 24" -> "BURNOUT"). If that leaves one short word, keep 3 words instead.
+const FILLER = new Set(["di", "soal", "yang", "dan", "dari", "buat", "atau", "vs", "sama", "ke", "tanpa"]);
+function shortText(topic) {
+  const words = topic.replace(/[?:,]/g, "").split(" ");
+  const cut = words.findIndex((w) => FILLER.has(w.toLowerCase()));
+  let pick = words.slice(0, cut === -1 ? 3 : Math.min(cut, 3));
+  if (pick.length === 1 && pick[0].length < 6) pick = words.slice(0, 3);
+  return pick.join(" ").toUpperCase();
+}
 const THUMB_STYLES = {
   "guest-closeup": { text: (ep) => ep.guest.name.split(" ")[0].toUpperCase(), colors: ["#2f3e5c", "#3f6b5a"] },
-  "text-heavy": { text: (ep) => ep.topic.replace(/\?$/, "").split(" ").slice(0, 3).join(" ").toUpperCase(), colors: ["#c9a227", "#8a4b3c"] },
+  "text-heavy": { text: (ep) => shortText(ep.topic), colors: ["#c9a227", "#8a4b3c"] },
   "no-text": { text: () => "", colors: ["#5b4b8a", "#7d8590"] },
 };
 const CTR_LIFT = { question: 1.12, statement: 1, number: 1.06, quote: 1.03, "guest-closeup": 1.08, "text-heavy": 1.04, "no-text": 0.95 };
@@ -633,7 +643,8 @@ const abTests = testEpisodes.map((ep, i) => {
       label: `${titleStyle} title, ${thumbStyle.replace("-", " ")} thumbnail`,
       title: TITLE_STYLES[titleStyle](ep.topic),
       thumbnailText: thumb.text(ep),
-      thumbnailColor: thumb.colors[k % thumb.colors.length],
+      // In a title-only test every variant keeps the same thumbnail
+      thumbnailColor: element === "title" ? thumb.colors[0] : thumb.colors[k % thumb.colors.length],
       traits: { titleStyle, thumbnailStyle: thumbStyle },
       impressions,
       clicks,

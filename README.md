@@ -19,12 +19,13 @@ npm run build      # production build in dist/
 
 | Page | Phase | What it shows |
 |---|---|---|
-| Overview | 1 | Headline numbers per platform with a date filter, follower growth, weekly engagement, upcoming content |
-| YouTube | 1 | Growth, engagement and content stats, subscriber growth, traffic sources, top 5 videos and risers |
+| Overview | 1, 2 | KPI targets vs actual for the month, headline numbers per platform with a date filter, follower growth, weekly engagement, upcoming content |
+| YouTube | 1, 2 | Growth, engagement and content stats, subscriber growth, traffic sources, top 5 videos and risers, retention curves and a 30-second hook check |
 | Instagram | 1 | Growth, engagement and content stats, follower growth, weekly reach and engagement, top posts and stories |
 | Calendar | 1 | Week-by-hour content calendar and a posting-time heatmap |
 | Trends | 1 | Top 10 trending podcasts and clips (fictional channels) |
-| Clips, A/B Testing | 2 | Episode-to-clips tracker, hook check, thumbnail and title tests |
+| Clips | 2 | Episode-to-clips tracker: clips per episode, clicks to the full episode, clip fit chart, computed insights |
+| A/B Testing | 2 | Title and thumbnail tests in the style of YouTube's Test & Compare (winner by watch time share), computed learnings |
 | Content Package, DM Summary | 3 | "Build Prompt" tools: paste text, get a ready-made prompt to copy into Claude |
 | Monthly Report | 4 | Results vs KPI targets |
 
@@ -32,9 +33,10 @@ npm run build      # production build in dist/
 
 `scripts/generate-data.mjs` writes these files to `src/data/`. They link by ID, so later phases reuse them as they are.
 
-- `youtube_videos.json`: episodes and Shorts with `dailyViews`, retention curve, traffic sources, CTR. Shorts carry `parentEpisodeId` and `clicksToEpisode`.
+- `youtube_videos.json`: episodes and Shorts with `dailyViews`, retention curve, traffic sources, CTR. Shorts carry `parentEpisodeId` and `clicksToEpisode`. Clicks from clips are counted inside the parent episode's `dailyViews`.
 - `youtube_channel_daily.json`: subscribers, views (= video views + back catalog), watch hours, impressions.
-- `instagram_posts.json`, `instagram_stories.json`, `instagram_account_daily.json`
+- `instagram_posts.json` (reels and carousels with `parentEpisodeId` carry `clicksToEpisode`: link-in-bio clicks), `instagram_stories.json`, `instagram_account_daily.json`
+- `ab_tests.json`: up to 3 variants per test with title, thumbnail text and color, style tags, impressions, CTR and watch time share; `status` is running, winner or inconclusive
 - `trends.json`, `kpi_targets.json`, `ab_tests.json`, `scheduled_content.json`, `meta.json` (definitions)
 
 ## Stack

@@ -28,7 +28,7 @@
     "label": "question title, guest closeup thumbnail",
     "title": "Side hustle yang masuk akal: wajar nggak sih?",
     "thumbnailText": "REZA",
-    "thumbnailColor": "#3f6b5a",
+    "thumbnailColor": "#2f3e5c",
     "traits": {
      "titleStyle": "question",
      "thumbnailStyle": "guest-closeup"
@@ -55,7 +55,7 @@
     "id": "A",
     "label": "statement title, text heavy thumbnail",
     "title": "Overthinking soal masa depan",
-    "thumbnailText": "OVERTHINKING SOAL MASA",
+    "thumbnailText": "OVERTHINKING",
     "thumbnailColor": "#c9a227",
     "traits": {
      "titleStyle": "statement",
@@ -113,7 +113,7 @@
     "id": "A",
     "label": "number title, text heavy thumbnail",
     "title": "3 hal soal mental health di tempat kerja",
-    "thumbnailText": "MENTAL HEALTH DI",
+    "thumbnailText": "MENTAL HEALTH",
     "thumbnailColor": "#c9a227",
     "traits": {
      "titleStyle": "number",
@@ -128,8 +128,8 @@
     "id": "B",
     "label": "question title, text heavy thumbnail",
     "title": "Mental health di tempat kerja: wajar nggak sih?",
-    "thumbnailText": "MENTAL HEALTH DI",
-    "thumbnailColor": "#8a4b3c",
+    "thumbnailText": "MENTAL HEALTH",
+    "thumbnailColor": "#c9a227",
     "traits": {
      "titleStyle": "question",
      "thumbnailStyle": "text-heavy"
@@ -143,7 +143,7 @@
     "id": "C",
     "label": "statement title, text heavy thumbnail",
     "title": "Mental health di tempat kerja",
-    "thumbnailText": "MENTAL HEALTH DI",
+    "thumbnailText": "MENTAL HEALTH",
     "thumbnailColor": "#c9a227",
     "traits": {
      "titleStyle": "statement",
@@ -229,7 +229,7 @@
     "id": "B",
     "label": "question title, text heavy thumbnail",
     "title": "Kerja di BUMN, gimana rasanya?",
-    "thumbnailText": "KERJA DI BUMN,",
+    "thumbnailText": "KERJA DI BUMN",
     "thumbnailColor": "#8a4b3c",
     "traits": {
      "titleStyle": "question",
@@ -273,7 +273,7 @@
     "label": "question title, guest closeup thumbnail",
     "title": "Kerja remote dari kampung halaman: wajar nggak sih?",
     "thumbnailText": "GALIH",
-    "thumbnailColor": "#3f6b5a",
+    "thumbnailColor": "#2f3e5c",
     "traits": {
      "titleStyle": "question",
      "thumbnailStyle": "guest-closeup"
@@ -331,7 +331,7 @@
     "label": "question title, no text thumbnail",
     "title": "Belajar public speaking dari nol: wajar nggak sih?",
     "thumbnailText": "",
-    "thumbnailColor": "#7d8590",
+    "thumbnailColor": "#5b4b8a",
     "traits": {
      "titleStyle": "question",
      "thumbnailStyle": "no-text"
@@ -358,7 +358,7 @@
     "id": "A",
     "label": "number title, text heavy thumbnail",
     "title": "3 hal soal burnout di umur 24",
-    "thumbnailText": "BURNOUT DI UMUR",
+    "thumbnailText": "BURNOUT",
     "thumbnailColor": "#c9a227",
     "traits": {
      "titleStyle": "number",

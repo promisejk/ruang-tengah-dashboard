@@ -114,7 +114,14 @@ function HookTable() {
       insight={`Hook check: share of viewers still watching at 30s, against the episode average of ${HOOKS.avg.toFixed(1)}%. Strong = ${HOOK_BAND}+ pts above, weak = ${HOOK_BAND}+ pts below.`}
     >
       <div className="max-h-[520px] overflow-auto rounded-2xl border border-line">
-        <table className="w-full min-w-[640px] text-sm">
+        <table className="w-full min-w-[720px] table-fixed text-sm">
+          <colgroup>
+            <col />
+            <col className="w-24" />
+            <col className="w-20" />
+            <col className="w-32" />
+            <col className="w-44" />
+          </colgroup>
           <thead className="sticky top-0 z-10 bg-card">
             <tr className="border-b border-line text-[11px] font-semibold uppercase tracking-[0.06em] text-muted">
               <th scope="col" className="px-4 py-3 text-left font-semibold">Episode</th>
@@ -127,8 +134,8 @@ function HookTable() {
           <tbody className="divide-y divide-line">
             {rows.map((r) => (
               <tr key={r.episode.id} className="hover:bg-page">
-                <td className="max-w-0 px-4 py-2.5">
-                  <p className="truncate font-semibold text-ink">Eps {r.episode.episodeNumber}: {r.episode.topic}</p>
+                <td className="px-4 py-2.5">
+                  <p className="truncate font-semibold text-ink" title={`Eps ${r.episode.episodeNumber}: ${r.episode.topic}`}>Eps {r.episode.episodeNumber}: {r.episode.topic}</p>
                   <p className="text-xs text-muted">{fmtDate(r.episode.publishedAt.slice(0, 10))}</p>
                 </td>
                 <td className="px-4 py-2.5 text-right font-semibold tabular-nums text-ink">{r.s30.toFixed(1)}%</td>
