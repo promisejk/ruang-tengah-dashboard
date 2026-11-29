@@ -6,7 +6,9 @@ import DateFilter from "../components/DateFilter.jsx";
 import ProfileCard from "../components/ProfileCard.jsx";
 import StatCard from "../components/StatCard.jsx";
 import Card from "../components/Card.jsx";
+import SectionLabel from "../components/SectionLabel.jsx";
 import FadeIn from "../components/FadeIn.jsx";
+import KpiTargets from "../components/KpiTargets.jsx";
 import { LineTrend } from "../components/charts.jsx";
 import { Segmented } from "../components/Form.jsx";
 import { COLORS } from "../config.js";
@@ -59,6 +61,9 @@ export default function Overview({ page }) {
         </p>
       )}
 
+      <KpiTargets rangeEnd={r.to} />
+
+      <SectionLabel>Platforms</SectionLabel>
       <div className="grid gap-6 lg:grid-cols-2">
         <section aria-label="YouTube" className="space-y-4">
           <FadeIn><ProfileCard platform="youtube" /></FadeIn>

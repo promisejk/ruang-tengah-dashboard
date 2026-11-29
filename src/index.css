@@ -39,9 +39,14 @@
   --color-heat-4: #5a7fbd;
   --color-heat-5: #3f64a9;
 
-  /* Up/down change text. Muted so the accent stays the only color that shouts. */
+  /* Status colors (up / at risk / down). Muted so the accent stays the only color that shouts.
+     Always paired with a word or arrow, never color alone. */
   --color-up: #2f7a52;
   --color-down: #b4483c;
+  --color-warn: #9a5b07;
+  --color-up-soft: #e8f3ec;
+  --color-down-soft: #f8e8e6;
+  --color-warn-soft: #fbf0dc;
 
   --font-sans: "Plus Jakarta Sans Variable", "Helvetica Neue", Helvetica, system-ui, sans-serif;
 
