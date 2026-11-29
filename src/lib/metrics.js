@@ -46,7 +46,8 @@ export function topVideosByViews(videos, from, to, n = 5) {
 
 // Biggest week-over-week growth. `minPrev` keeps tiny numbers out
 // (going from 40 to 400 views is +900% but means nothing).
-export function topWowChange(videos, from, to, prevFrom, prevTo, n = 5, minPrev = 1500) {
+export const WOW_MIN_PREV = 500;
+export function topWowChange(videos, from, to, prevFrom, prevTo, n = 5, minPrev = WOW_MIN_PREV) {
   return videos
     .map((v) => {
       const now = viewsInRange(v, from, to);

@@ -3,7 +3,7 @@
   Run after changing the generator: npm run patterns
 */
 import * as D from "./load-data.mjs";
-import { sum, sumField, viewsInRange, trafficMix, shortsClickRate, performanceItems, hoursIndex, heatmapCells, MIN_POSTS } from "../src/lib/metrics.js";
+import { sum, sumField, viewsInRange, trafficMix, shortsClickRate, performanceItems, hoursIndex, heatmapCells, MIN_POSTS, WOW_MIN_PREV } from "../src/lib/metrics.js";
 import { addDays } from "../src/lib/dates.js";
 
 const eps = D.videos.filter((v) => v.type === "episode");
@@ -39,6 +39,8 @@ const tests = [
   ["No duplicate video titles", new Set(D.videos.map((v) => v.title)).size === D.videos.length],
   ["Retention curves only go down", D.videos.every((v) => { const r = v.retention; const pts = [r.start, r.s3, r.p25, r.p50, r.p75, r.p100]; return pts.every((x, i) => i === 0 || x <= pts[i - 1]); })],
   ["Traffic shares sum to 1", D.videos.every((v) => Math.abs(sum(Object.values(v.trafficSources)) - 1) < 0.002)],
+  ["At least 3 videos grow week over week in the last week (second waves)",
+    D.videos.filter((v) => viewsInRange(v, "2026-11-17", "2026-11-23") >= WOW_MIN_PREV && viewsInRange(v, "2026-11-24", "2026-11-30") > viewsInRange(v, "2026-11-17", "2026-11-23")).length >= 3],
   ["Upcoming content is after the last data day", D.scheduled.every((s) => s.scheduledAt.slice(0, 10) > D.meta.today)],
   ["Trends lists have 10 rows each", D.trends.podcasts.length === 10 && D.trends.clips.length === 10],
 ];

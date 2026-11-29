@@ -21,6 +21,8 @@
   3. Shorts with a stronger 3-second hook get more views
   4. Episodes with a higher CTR get more views
   5. Shorts get most traffic from the Shorts feed, episodes from suggested and browse
+  6. Some older videos get a second wave weeks later (the algorithm starts
+     suggesting them again), a few of them in the last week of November
 */
 import { writeFileSync, mkdirSync } from "node:fs";
 
@@ -292,6 +294,26 @@ for (const v of videos) {
   const n = DAYS - v._day;
   v.dailyViews = Array.from({ length: n }, (_, d) => Math.max(0, Math.round(lifetime * weights[d] * clamp(1 + gaussian() * 0.15, 0.6, 1.5))));
   v.trafficSources = trafficMix(v.type, v._viral);
+  v._lifetime = lifetime;
+}
+
+// Pattern 6: second waves. ~12% of videos at a random later date, plus
+// 4 older videos whose wave starts in the last week.
+// A wave builds for ~4 days, then fades. `size` = extra views as a share of lifetime views.
+function addWave(v, startDay, size) {
+  const k = 4;
+  for (let d = startDay; d < DAYS; d++) {
+    const t = d - startDay + 1;
+    const shape = ((t / k) * Math.exp(1 - t / k)) / (k * Math.E);
+    v.dailyViews[d - v._day] += Math.round(v._lifetime * size * shape * clamp(1 + gaussian() * 0.15, 0.6, 1.5));
+  }
+}
+for (const v of videos) {
+  if (v._day < DAYS - 30 && rand() < 0.12) addWave(v, Math.floor(between(v._day + 14, DAYS - 7)), between(0.08, 0.25));
+}
+const lateCandidates = videos.filter((v) => !v._viral && v._day < DAYS - 28);
+for (const v of pickDistinct(lateCandidates.map((_, i) => i), 4).map((i) => lateCandidates[i])) {
+  addWave(v, Math.floor(between(DAYS - 12, DAYS - 9)), between(0.2, 0.45));
 }
 
 // ---------- YouTube: channel per day ----------

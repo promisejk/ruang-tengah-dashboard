@@ -17,12 +17,12 @@
     "id": "B",
     "label": "Guest holding a prop",
     "impressions": 163000,
-    "clicks": 6578,
-    "ctr": 0.0404
+    "clicks": 7971,
+    "ctr": 0.0489
    }
   ],
   "winner": "B",
-  "zScore": 5.93
+  "zScore": 17.71
  },
  {
   "id": "ab-02",
@@ -40,14 +40,14 @@
    },
    {
     "id": "B",
-    "label": "Belajar skill baru setelah kerja? Ini jawabannya",
+    "label": "Belajar skill baru setelah kerja? Cerita jujur",
     "impressions": 105500,
-    "clicks": 6907,
-    "ctr": 0.0655
+    "clicks": 8120,
+    "ctr": 0.077
    }
   ],
   "winner": "B",
-  "zScore": 5.97
+  "zScore": 16.21
  },
  {
   "id": "ab-03",
@@ -58,21 +58,21 @@
   "variants": [
    {
     "id": "A",
-    "label": "Text on dark background",
+    "label": "Shocked face, 3-word hook",
     "impressions": 62500,
     "clicks": 4490,
     "ctr": 0.0718
    },
    {
     "id": "B",
-    "label": "Guest holding a prop",
+    "label": "Clean portrait, episode number",
     "impressions": 62500,
-    "clicks": 3619,
-    "ctr": 0.0579
+    "clicks": 4069,
+    "ctr": 0.0651
    }
   ],
   "winner": "A",
-  "zScore": 10
+  "zScore": 4.71
  },
  {
   "id": "ab-04",
@@ -90,14 +90,14 @@
    },
    {
     "id": "B",
-    "label": "Dana darurat: berapa yang cukup? Cerita jujur",
+    "label": "Dana darurat: berapa yang cukup? Ini jawabannya",
     "impressions": 95000,
-    "clicks": 5194,
-    "ctr": 0.0547
+    "clicks": 6374,
+    "ctr": 0.0671
    }
   ],
-  "winner": null,
-  "zScore": 0.85
+  "winner": "B",
+  "zScore": 12.17
  },
  {
   "id": "ab-05",
@@ -109,20 +109,20 @@
    {
     "id": "A",
     "label": "Text on dark background",
-    "impressions": 64500,
-    "clicks": 2840,
+    "impressions": 70500,
+    "clicks": 3104,
     "ctr": 0.044
    },
    {
     "id": "B",
     "label": "Guest holding a prop",
-    "impressions": 64500,
-    "clicks": 2526,
-    "ctr": 0.0392
+    "impressions": 70500,
+    "clicks": 3790,
+    "ctr": 0.0538
    }
   ],
-  "winner": "A",
-  "zScore": 4.38
+  "winner": "B",
+  "zScore": 8.47
  },
  {
   "id": "ab-06",
@@ -134,20 +134,20 @@
    {
     "id": "A",
     "label": "Kerja sambil ngurus keluarga",
-    "impressions": 52000,
-    "clicks": 2267,
+    "impressions": 66500,
+    "clicks": 2900,
     "ctr": 0.0436
    },
    {
     "id": "B",
     "label": "Kerja sambil ngurus keluarga? Kata HR",
-    "impressions": 52000,
-    "clicks": 2293,
-    "ctr": 0.0441
+    "impressions": 66500,
+    "clicks": 3862,
+    "ctr": 0.0581
    }
   ],
-  "winner": null,
-  "zScore": 0.39
+  "winner": "B",
+  "zScore": 12.01
  },
  {
   "id": "ab-07",
@@ -158,21 +158,21 @@
   "variants": [
    {
     "id": "A",
-    "label": "Text on dark background",
+    "label": "Guest close-up, big yellow text",
     "impressions": 127000,
     "clicks": 8216,
     "ctr": 0.0647
    },
    {
     "id": "B",
-    "label": "Guest holding a prop",
+    "label": "Host and guest laughing, no text",
     "impressions": 127000,
-    "clicks": 6635,
-    "ctr": 0.0522
+    "clicks": 7008,
+    "ctr": 0.0552
    }
   ],
   "winner": "A",
-  "zScore": 13.37
+  "zScore": 10.1
  },
  {
   "id": "ab-08",
@@ -190,13 +190,13 @@
    },
    {
     "id": "B",
-    "label": "Hidup sendiri di Jakarta? Ini jawabannya",
+    "label": "Hidup sendiri di Jakarta? Cerita jujur",
     "impressions": 118500,
-    "clicks": 7480,
-    "ctr": 0.0631
+    "clicks": 6673,
+    "ctr": 0.0563
    }
   ],
   "winner": "B",
-  "zScore": 12.32
+  "zScore": 5.33
  }
 ]
