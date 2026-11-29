@@ -1,9 +1,9 @@
 /*
   Form building blocks in the app's style: small uppercase label,
   large rounded field with a light fill, full-width accent button.
-  Phase 1 only uses the button and segmented control; Phase 3 tools
-  (paste a transcript, build a prompt, copy it) reuse the rest.
+  Used by the date filter, the retention picker and the Phase 3 tools.
 */
+import { Check } from "lucide-react";
 export function Field({ label, htmlFor, hint, children }) {
   return (
     <div>
@@ -25,6 +25,56 @@ export function TextInput(props) {
 
 export function TextArea({ rows = 8, ...props }) {
   return <textarea rows={rows} className={`${fieldClass} resize-y leading-relaxed`} {...props} />;
+}
+
+export function Select({ children, ...props }) {
+  return (
+    <select className={`${fieldClass} cursor-pointer appearance-none bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2216%22 height=%2216%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%238a929c%22 stroke-width=%222%22><path d=%22m6 9 6 6 6-6%22/></svg>')] bg-[length:16px] bg-[right_1rem_center] bg-no-repeat pr-10 text-sm`} {...props}>
+      {children}
+    </select>
+  );
+}
+
+/*
+  A group of checkboxes as pill-shaped toggles.
+  options: [{ value, label }], value: array of selected values.
+*/
+export function CheckboxGroup({ legend, options, value, onChange }) {
+  const toggle = (v) => onChange(value.includes(v) ? value.filter((x) => x !== v) : [...value, v]);
+  return (
+    <fieldset>
+      <legend className="mb-2 block text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">{legend}</legend>
+      <div className="flex flex-wrap gap-2">
+        {options.map((o) => {
+          const on = value.includes(o.value);
+          return (
+            <label
+              key={o.value}
+              className={`inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-full border px-3.5 text-sm transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent ${
+                on ? "border-accent bg-accent-soft font-semibold text-accent" : "border-line bg-card text-body hover:text-ink"
+              }`}
+            >
+              <input type="checkbox" className="sr-only" checked={on} onChange={() => toggle(o.value)} />
+              <span className={`grid h-4 w-4 place-items-center rounded-[5px] border ${on ? "border-accent bg-accent text-white" : "border-grey-2 bg-card"}`} aria-hidden>
+                {on && <Check size={11} strokeWidth={3} />}
+              </span>
+              {o.label}
+            </label>
+          );
+        })}
+      </div>
+    </fieldset>
+  );
+}
+
+// Low-key text button, e.g. "Try with sample transcript"
+export function TextButton({ children, icon: Icon, ...props }) {
+  return (
+    <button type="button" className="inline-flex min-h-10 items-center gap-1.5 rounded-lg px-2 text-sm font-semibold text-accent transition-colors hover:bg-accent-soft" {...props}>
+      {Icon && <Icon size={15} aria-hidden />}
+      {children}
+    </button>
+  );
 }
 
 export function PrimaryButton({ children, className = "", ...props }) {

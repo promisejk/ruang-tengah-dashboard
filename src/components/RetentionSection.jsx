@@ -5,7 +5,7 @@ import Card from "./Card.jsx";
 import FadeIn from "./FadeIn.jsx";
 import StatusBadge from "./StatusBadge.jsx";
 import { LineTrend } from "./charts.jsx";
-import { Field } from "./Form.jsx";
+import { Field, Select } from "./Form.jsx";
 import { COLORS } from "../config.js";
 import { videos, episodes, shorts, videoById } from "../lib/data.js";
 import { averageCurve, curveRows, hookRows, HOOK_BAND } from "../lib/retention.js";
@@ -55,19 +55,14 @@ function RetentionCurve() {
     >
       <div className="mb-4 max-w-md">
         <Field label="Video" htmlFor="retention-video">
-          <select
-            id="retention-video"
-            value={id}
-            onChange={(e) => setId(e.target.value)}
-            className="w-full rounded-field border border-transparent bg-field px-4 py-3 text-sm text-ink focus:border-accent focus:bg-card focus:outline-none"
-          >
+          <Select id="retention-video" value={id} onChange={(e) => setId(e.target.value)}>
             <optgroup label="Full episodes">
               {EP_OPTIONS.map((v) => <option key={v.id} value={v.id}>{name(v)}</option>)}
             </optgroup>
             <optgroup label="Shorts">
               {SHORT_OPTIONS.map((v) => <option key={v.id} value={v.id}>{name(v)}</option>)}
             </optgroup>
-          </select>
+          </Select>
         </Field>
       </div>
       <LineTrend
