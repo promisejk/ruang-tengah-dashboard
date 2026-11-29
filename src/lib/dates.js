@@ -59,3 +59,13 @@ export function rangeFor(key, today = TODAY) {
 }
 
 export const inRange = (date, from, to) => date >= from && date <= to;
+
+// ---------- Months ("2026-11") ----------
+export const daysInMonth = (ym) => new Date(Date.UTC(+ym.slice(0, 4), +ym.slice(5, 7), 0)).getUTCDate();
+export const monthStart = (ym) => `${ym}-01`;
+export const monthEnd = (ym) => `${ym}-${String(daysInMonth(ym)).padStart(2, "0")}`;
+export const prevMonth = (ym) => addDays(monthStart(ym), -1).slice(0, 7);
+export const nextMonth = (ym) => addDays(monthEnd(ym), 1).slice(0, 7);
+const LONG = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+export const monthLong = (ym) => `${LONG[+ym.slice(5, 7) - 1]} ${ym.slice(0, 4)}`;
+export const monthName = (ym) => LONG[+ym.slice(5, 7) - 1];

@@ -5,11 +5,7 @@
   the target that should be done by now (pace).
 */
 import { sumField, valueOn, igEngagementRate, publishedIn } from "./metrics.js";
-import { addDays } from "./dates.js";
-
-const daysInMonth = (ym) => new Date(Date.UTC(+ym.slice(0, 4), +ym.slice(5, 7), 0)).getUTCDate();
-const monthStart = (ym) => `${ym}-01`;
-const monthEnd = (ym) => `${ym}-${String(daysInMonth(ym)).padStart(2, "0")}`;
+import { addDays, daysInMonth, monthStart, monthEnd } from "./dates.js";
 
 export const KPIS = [
   { key: "subscribers", label: "YouTube subscribers", kind: "count" },
