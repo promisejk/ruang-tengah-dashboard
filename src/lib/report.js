@@ -125,7 +125,9 @@ function topYouTube(ym, d, clips) {
       valueLabel: `views in ${monthName(ym)}`,
       why: youtubeReasons(v, ym, d, clips),
     }));
-  return { items: top, title: `${top[0].title} led YouTube with ${top[0].value} views` };
+  const lead = d.videos.find((v) => v.id === top[0].id);
+  const leadName = lead.type === "episode" ? epName(lead) : `The Short "${top[0].title}"`;
+  return { items: top, title: `${leadName} led YouTube with ${top[0].value} views` };
 }
 
 function topInstagram(ym, d) {
@@ -175,7 +177,7 @@ function postingTimes(ym, d) {
     evening,
     morning,
     count: items.length,
-    title: top.length ? `${top[0].label} was the best slot, at ${top[0].avg.toFixed(2)}x a normal post` : "Too few posts this month to rank time slots",
+    title: top.length ? `${top[0].label} was the best slot (${top[0].avg.toFixed(2)}x)` : "Too few posts this month to rank time slots",
   };
 }
 

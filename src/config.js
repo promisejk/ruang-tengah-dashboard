@@ -87,8 +87,7 @@ export const NAV = [
     items: [
       {
         path: "/report", label: "Monthly Report", icon: FileBarChart, phase: 4,
-        subtitle: "Results against KPI targets and what to change next month.",
-        empty: { title: "No report yet", hint: "Arrives in Phase 4: a monthly summary built from the same data as this dashboard." },
+        subtitle: "Ruang Tengah Podcast · Prepared by Darrel, Social Media Manager · Fictional podcast, simulated data",
       },
     ],
   },
