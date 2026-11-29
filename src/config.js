@@ -78,8 +78,7 @@ export const NAV = [
       },
       {
         path: "/tools/dm-summary", label: "DM Summary", icon: MessageSquareText, phase: 3,
-        subtitle: "Sum up a batch of audience DMs and comments into themes.",
-        empty: { title: "Nothing summarised yet", hint: "Arrives in Phase 3: paste messages, build a ready-made prompt, copy it into Claude." },
+        subtitle: "Turn a batch of DMs and comments into a prompt that sorts them by priority, finds themes and drafts replies.",
       },
     ],
   },
