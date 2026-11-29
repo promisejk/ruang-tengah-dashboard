@@ -1,202 +1,406 @@
 [
  {
   "id": "ab-01",
-  "videoId": "yt-ep-089",
-  "element": "thumbnail",
-  "startDate": "2026-06-09",
-  "endDate": "2026-06-23",
+  "videoId": "yt-ep-090",
+  "element": "title",
+  "startDate": "2026-06-12",
+  "endDate": "2026-06-26",
+  "status": "winner",
+  "decidedBy": "watchTimeShare",
   "variants": [
    {
     "id": "A",
-    "label": "Text on dark background",
-    "impressions": 163000,
-    "clicks": 5928,
-    "ctr": 0.0364
+    "label": "statement title, guest closeup thumbnail",
+    "title": "Side hustle yang masuk akal",
+    "thumbnailText": "REZA",
+    "thumbnailColor": "#2f3e5c",
+    "traits": {
+     "titleStyle": "statement",
+     "thumbnailStyle": "guest-closeup"
+    },
+    "impressions": 275827,
+    "clicks": 14421,
+    "ctr": 0.0523,
+    "watchTimeShare": 0.4336
    },
    {
     "id": "B",
-    "label": "Guest holding a prop",
-    "impressions": 163000,
-    "clicks": 7971,
-    "ctr": 0.0489
+    "label": "question title, guest closeup thumbnail",
+    "title": "Side hustle yang masuk akal: wajar nggak sih?",
+    "thumbnailText": "REZA",
+    "thumbnailColor": "#3f6b5a",
+    "traits": {
+     "titleStyle": "question",
+     "thumbnailStyle": "guest-closeup"
+    },
+    "impressions": 275827,
+    "clicks": 16986,
+    "ctr": 0.0616,
+    "watchTimeShare": 0.5664
    }
   ],
   "winner": "B",
-  "zScore": 17.71
+  "leadPts": 0.1328
  },
  {
   "id": "ab-02",
-  "videoId": "yt-ep-095",
-  "element": "title",
-  "startDate": "2026-06-30",
-  "endDate": "2026-07-14",
+  "videoId": "yt-ep-098",
+  "element": "thumbnail",
+  "startDate": "2026-07-10",
+  "endDate": "2026-07-24",
+  "status": "inconclusive",
+  "decidedBy": "watchTimeShare",
   "variants": [
    {
     "id": "A",
-    "label": "Belajar skill baru setelah kerja",
-    "impressions": 105500,
-    "clicks": 6244,
-    "ctr": 0.0592
+    "label": "statement title, text heavy thumbnail",
+    "title": "Overthinking soal masa depan",
+    "thumbnailText": "OVERTHINKING SOAL MASA",
+    "thumbnailColor": "#c9a227",
+    "traits": {
+     "titleStyle": "statement",
+     "thumbnailStyle": "text-heavy"
+    },
+    "impressions": 303785,
+    "clicks": 12336,
+    "ctr": 0.0406,
+    "watchTimeShare": 0.3317
    },
    {
     "id": "B",
-    "label": "Belajar skill baru setelah kerja? Cerita jujur",
-    "impressions": 105500,
-    "clicks": 8120,
-    "ctr": 0.077
+    "label": "statement title, guest closeup thumbnail",
+    "title": "Overthinking soal masa depan",
+    "thumbnailText": "YOGA",
+    "thumbnailColor": "#3f6b5a",
+    "traits": {
+     "titleStyle": "statement",
+     "thumbnailStyle": "guest-closeup"
+    },
+    "impressions": 303785,
+    "clicks": 12160,
+    "ctr": 0.04,
+    "watchTimeShare": 0.3448
+   },
+   {
+    "id": "C",
+    "label": "statement title, no text thumbnail",
+    "title": "Overthinking soal masa depan",
+    "thumbnailText": "",
+    "thumbnailColor": "#5b4b8a",
+    "traits": {
+     "titleStyle": "statement",
+     "thumbnailStyle": "no-text"
+    },
+    "impressions": 303785,
+    "clicks": 11371,
+    "ctr": 0.0374,
+    "watchTimeShare": 0.3235
    }
   ],
-  "winner": "B",
-  "zScore": 16.21
+  "winner": null,
+  "leadPts": 0.0131
  },
  {
   "id": "ab-03",
-  "videoId": "yt-ep-101",
-  "element": "thumbnail",
-  "startDate": "2026-07-21",
-  "endDate": "2026-08-04",
+  "videoId": "yt-ep-106",
+  "element": "title",
+  "startDate": "2026-08-07",
+  "endDate": "2026-08-21",
+  "status": "winner",
+  "decidedBy": "watchTimeShare",
   "variants": [
    {
     "id": "A",
-    "label": "Shocked face, 3-word hook",
-    "impressions": 62500,
-    "clicks": 4490,
-    "ctr": 0.0718
+    "label": "number title, text heavy thumbnail",
+    "title": "3 hal soal mental health di tempat kerja",
+    "thumbnailText": "MENTAL HEALTH DI",
+    "thumbnailColor": "#c9a227",
+    "traits": {
+     "titleStyle": "number",
+     "thumbnailStyle": "text-heavy"
+    },
+    "impressions": 228612,
+    "clicks": 13722,
+    "ctr": 0.06,
+    "watchTimeShare": 0.3275
    },
    {
     "id": "B",
-    "label": "Clean portrait, episode number",
-    "impressions": 62500,
-    "clicks": 4069,
-    "ctr": 0.0651
+    "label": "question title, text heavy thumbnail",
+    "title": "Mental health di tempat kerja: wajar nggak sih?",
+    "thumbnailText": "MENTAL HEALTH DI",
+    "thumbnailColor": "#8a4b3c",
+    "traits": {
+     "titleStyle": "question",
+     "thumbnailStyle": "text-heavy"
+    },
+    "impressions": 228612,
+    "clicks": 14857,
+    "ctr": 0.065,
+    "watchTimeShare": 0.3589
+   },
+   {
+    "id": "C",
+    "label": "statement title, text heavy thumbnail",
+    "title": "Mental health di tempat kerja",
+    "thumbnailText": "MENTAL HEALTH DI",
+    "thumbnailColor": "#c9a227",
+    "traits": {
+     "titleStyle": "statement",
+     "thumbnailStyle": "text-heavy"
+    },
+    "impressions": 228612,
+    "clicks": 13045,
+    "ctr": 0.0571,
+    "watchTimeShare": 0.3136
    }
   ],
-  "winner": "A",
-  "zScore": 4.71
+  "winner": "B",
+  "leadPts": 0.0314
  },
  {
   "id": "ab-04",
-  "videoId": "yt-ep-107",
-  "element": "title",
-  "startDate": "2026-08-11",
-  "endDate": "2026-08-25",
+  "videoId": "yt-ep-114",
+  "element": "title and thumbnail",
+  "startDate": "2026-09-04",
+  "endDate": "2026-09-18",
+  "status": "winner",
+  "decidedBy": "watchTimeShare",
   "variants": [
    {
     "id": "A",
-    "label": "Dana darurat: berapa yang cukup?",
-    "impressions": 95000,
-    "clicks": 5110,
-    "ctr": 0.0538
+    "label": "question title, guest closeup thumbnail",
+    "title": "Kerja shift malam: wajar nggak sih?",
+    "thumbnailText": "FIKRI",
+    "thumbnailColor": "#2f3e5c",
+    "traits": {
+     "titleStyle": "question",
+     "thumbnailStyle": "guest-closeup"
+    },
+    "impressions": 301964,
+    "clicks": 14725,
+    "ctr": 0.0488,
+    "watchTimeShare": 0.5594
    },
    {
     "id": "B",
-    "label": "Dana darurat: berapa yang cukup? Ini jawabannya",
-    "impressions": 95000,
-    "clicks": 6374,
-    "ctr": 0.0671
-   }
-  ],
-  "winner": "B",
-  "zScore": 12.17
- },
- {
-  "id": "ab-05",
-  "videoId": "yt-ep-113",
-  "element": "thumbnail",
-  "startDate": "2026-09-01",
-  "endDate": "2026-09-15",
-  "variants": [
-   {
-    "id": "A",
-    "label": "Text on dark background",
-    "impressions": 70500,
-    "clicks": 3104,
-    "ctr": 0.044
-   },
-   {
-    "id": "B",
-    "label": "Guest holding a prop",
-    "impressions": 70500,
-    "clicks": 3790,
-    "ctr": 0.0538
-   }
-  ],
-  "winner": "B",
-  "zScore": 8.47
- },
- {
-  "id": "ab-06",
-  "videoId": "yt-ep-119",
-  "element": "title",
-  "startDate": "2026-09-22",
-  "endDate": "2026-10-06",
-  "variants": [
-   {
-    "id": "A",
-    "label": "Kerja sambil ngurus keluarga",
-    "impressions": 66500,
-    "clicks": 2900,
-    "ctr": 0.0436
-   },
-   {
-    "id": "B",
-    "label": "Kerja sambil ngurus keluarga? Kata HR",
-    "impressions": 66500,
-    "clicks": 3862,
-    "ctr": 0.0581
-   }
-  ],
-  "winner": "B",
-  "zScore": 12.01
- },
- {
-  "id": "ab-07",
-  "videoId": "yt-ep-125",
-  "element": "thumbnail",
-  "startDate": "2026-10-13",
-  "endDate": "2026-10-27",
-  "variants": [
-   {
-    "id": "A",
-    "label": "Guest close-up, big yellow text",
-    "impressions": 127000,
-    "clicks": 8216,
-    "ctr": 0.0647
-   },
-   {
-    "id": "B",
-    "label": "Host and guest laughing, no text",
-    "impressions": 127000,
-    "clicks": 7008,
-    "ctr": 0.0552
+    "label": "quote title, text heavy thumbnail",
+    "title": "\"Gue nyesel nggak tahu dari dulu\": Kerja shift malam",
+    "thumbnailText": "KERJA SHIFT MALAM",
+    "thumbnailColor": "#8a4b3c",
+    "traits": {
+     "titleStyle": "quote",
+     "thumbnailStyle": "text-heavy"
+    },
+    "impressions": 301964,
+    "clicks": 14218,
+    "ctr": 0.0471,
+    "watchTimeShare": 0.4406
    }
   ],
   "winner": "A",
-  "zScore": 10.1
+  "leadPts": 0.1188
  },
  {
-  "id": "ab-08",
-  "videoId": "yt-ep-131",
-  "element": "title",
-  "startDate": "2026-11-03",
-  "endDate": "2026-11-17",
+  "id": "ab-05",
+  "videoId": "yt-ep-122",
+  "element": "thumbnail",
+  "startDate": "2026-10-02",
+  "endDate": "2026-10-16",
+  "status": "winner",
+  "decidedBy": "watchTimeShare",
   "variants": [
    {
     "id": "A",
-    "label": "Hidup sendiri di Jakarta",
-    "impressions": 118500,
-    "clicks": 6087,
-    "ctr": 0.0514
+    "label": "question title, guest closeup thumbnail",
+    "title": "Kerja di BUMN, gimana rasanya?",
+    "thumbnailText": "RANGGA",
+    "thumbnailColor": "#2f3e5c",
+    "traits": {
+     "titleStyle": "question",
+     "thumbnailStyle": "guest-closeup"
+    },
+    "impressions": 515909,
+    "clicks": 36707,
+    "ctr": 0.0712,
+    "watchTimeShare": 0.5476
    },
    {
     "id": "B",
-    "label": "Hidup sendiri di Jakarta? Cerita jujur",
-    "impressions": 118500,
-    "clicks": 6673,
-    "ctr": 0.0563
+    "label": "question title, text heavy thumbnail",
+    "title": "Kerja di BUMN, gimana rasanya?",
+    "thumbnailText": "KERJA DI BUMN,",
+    "thumbnailColor": "#8a4b3c",
+    "traits": {
+     "titleStyle": "question",
+     "thumbnailStyle": "text-heavy"
+    },
+    "impressions": 515909,
+    "clicks": 34155,
+    "ctr": 0.0662,
+    "watchTimeShare": 0.4524
+   }
+  ],
+  "winner": "A",
+  "leadPts": 0.0952
+ },
+ {
+  "id": "ab-06",
+  "videoId": "yt-ep-130",
+  "element": "title",
+  "startDate": "2026-10-30",
+  "endDate": "2026-11-13",
+  "status": "winner",
+  "decidedBy": "watchTimeShare",
+  "variants": [
+   {
+    "id": "A",
+    "label": "quote title, guest closeup thumbnail",
+    "title": "\"Gue nyesel nggak tahu dari dulu\": Kerja remote dari kampung halaman",
+    "thumbnailText": "GALIH",
+    "thumbnailColor": "#2f3e5c",
+    "traits": {
+     "titleStyle": "quote",
+     "thumbnailStyle": "guest-closeup"
+    },
+    "impressions": 247024,
+    "clicks": 16228,
+    "ctr": 0.0657,
+    "watchTimeShare": 0.3313
+   },
+   {
+    "id": "B",
+    "label": "question title, guest closeup thumbnail",
+    "title": "Kerja remote dari kampung halaman: wajar nggak sih?",
+    "thumbnailText": "GALIH",
+    "thumbnailColor": "#3f6b5a",
+    "traits": {
+     "titleStyle": "question",
+     "thumbnailStyle": "guest-closeup"
+    },
+    "impressions": 247024,
+    "clicks": 16665,
+    "ctr": 0.0675,
+    "watchTimeShare": 0.3685
+   },
+   {
+    "id": "C",
+    "label": "number title, guest closeup thumbnail",
+    "title": "3 hal soal kerja remote dari kampung halaman",
+    "thumbnailText": "GALIH",
+    "thumbnailColor": "#2f3e5c",
+    "traits": {
+     "titleStyle": "number",
+     "thumbnailStyle": "guest-closeup"
+    },
+    "impressions": 247024,
+    "clicks": 14954,
+    "ctr": 0.0605,
+    "watchTimeShare": 0.3002
    }
   ],
   "winner": "B",
-  "zScore": 5.33
+  "leadPts": 0.0372
+ },
+ {
+  "id": "ab-07",
+  "videoId": "yt-ep-137",
+  "element": "title",
+  "startDate": "2026-11-24",
+  "endDate": "2026-12-08",
+  "status": "running",
+  "decidedBy": "watchTimeShare",
+  "variants": [
+   {
+    "id": "A",
+    "label": "statement title, no text thumbnail",
+    "title": "Belajar public speaking dari nol",
+    "thumbnailText": "",
+    "thumbnailColor": "#5b4b8a",
+    "traits": {
+     "titleStyle": "statement",
+     "thumbnailStyle": "no-text"
+    },
+    "impressions": 144733,
+    "clicks": 6547,
+    "ctr": 0.0452,
+    "watchTimeShare": 0.4871
+   },
+   {
+    "id": "B",
+    "label": "question title, no text thumbnail",
+    "title": "Belajar public speaking dari nol: wajar nggak sih?",
+    "thumbnailText": "",
+    "thumbnailColor": "#7d8590",
+    "traits": {
+     "titleStyle": "question",
+     "thumbnailStyle": "no-text"
+    },
+    "impressions": 144733,
+    "clicks": 7117,
+    "ctr": 0.0492,
+    "watchTimeShare": 0.5129
+   }
+  ],
+  "winner": null,
+  "leadPts": 0.0258
+ },
+ {
+  "id": "ab-08",
+  "videoId": "yt-ep-138",
+  "element": "thumbnail",
+  "startDate": "2026-11-27",
+  "endDate": "2026-12-11",
+  "status": "running",
+  "decidedBy": "watchTimeShare",
+  "variants": [
+   {
+    "id": "A",
+    "label": "number title, text heavy thumbnail",
+    "title": "3 hal soal burnout di umur 24",
+    "thumbnailText": "BURNOUT DI UMUR",
+    "thumbnailColor": "#c9a227",
+    "traits": {
+     "titleStyle": "number",
+     "thumbnailStyle": "text-heavy"
+    },
+    "impressions": 59940,
+    "clicks": 2920,
+    "ctr": 0.0487,
+    "watchTimeShare": 0.314
+   },
+   {
+    "id": "B",
+    "label": "number title, guest closeup thumbnail",
+    "title": "3 hal soal burnout di umur 24",
+    "thumbnailText": "ARIEF",
+    "thumbnailColor": "#3f6b5a",
+    "traits": {
+     "titleStyle": "number",
+     "thumbnailStyle": "guest-closeup"
+    },
+    "impressions": 59940,
+    "clicks": 3104,
+    "ctr": 0.0518,
+    "watchTimeShare": 0.3927
+   },
+   {
+    "id": "C",
+    "label": "number title, no text thumbnail",
+    "title": "3 hal soal burnout di umur 24",
+    "thumbnailText": "",
+    "thumbnailColor": "#5b4b8a",
+    "traits": {
+     "titleStyle": "number",
+     "thumbnailStyle": "no-text"
+    },
+    "impressions": 59940,
+    "clicks": 2671,
+    "ctr": 0.0446,
+    "watchTimeShare": 0.2932
+   }
+  ],
+  "winner": null,
+  "leadPts": 0.0787
  }
 ]

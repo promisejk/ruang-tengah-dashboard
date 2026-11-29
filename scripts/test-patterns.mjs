@@ -41,6 +41,22 @@ const tests = [
   ["Traffic shares sum to 1", D.videos.every((v) => Math.abs(sum(Object.values(v.trafficSources)) - 1) < 0.002)],
   ["At least 3 videos grow week over week in the last week (second waves)",
     D.videos.filter((v) => viewsInRange(v, "2026-11-17", "2026-11-23") >= WOW_MIN_PREV && viewsInRange(v, "2026-11-24", "2026-11-30") > viewsInRange(v, "2026-11-17", "2026-11-23")).length >= 3],
+  // Phase 2
+  ["Every clip with a parent episode has clicks to it; posts without one have null",
+    D.igPosts.every((p) => (p.parentEpisodeId ? p.clicksToEpisode > 0 : p.clicksToEpisode === null)) && shorts.every((s) => s.clicksToEpisode > 0)],
+  ["Episodes with 4+ clips have 1.4x+ the median views of the rest (older than 14 days, viral left out)", (() => {
+    const eps2 = eps.filter((e) => e.id !== V && e.publishedAt.slice(0, 10) <= addDays(D.meta.today, -14));
+    const clips = (e) => shorts.filter((s) => s.parentEpisodeId === e.id).length + D.igPosts.filter((p) => p.parentEpisodeId === e.id).length;
+    const med = (l) => { const x = [...l].sort((a, b) => a - b); return x[Math.floor(x.length / 2)]; };
+    return med(eps2.filter((e) => clips(e) >= 4).map((e) => e.totals.views)) >= 1.4 * med(eps2.filter((e) => clips(e) < 4).map((e) => e.totals.views));
+  })()],
+  ["8 A/B tests, 2 running, 2 to 3 variants each", D.abTests.length === 8 && D.abTests.filter((t) => t.status === "running").length === 2 && D.abTests.every((t) => t.variants.length >= 2 && t.variants.length <= 3)],
+  ["A/B watch time shares sum to 1, winners lead by 3+ pts", D.abTests.every((t) => Math.abs(sum(t.variants, (v) => v.watchTimeShare) - 1) < 0.002 && (t.status !== "winner" || t.leadPts >= 0.03))],
+  ["Question titles win most finished tests where title styles differ", (() => {
+    const tests = D.abTests.filter((t) => t.status !== "running" && new Set(t.variants.map((v) => v.traits.titleStyle)).size > 1 && t.variants.some((v) => v.traits.titleStyle === "question"));
+    const wins = tests.filter((t) => t.variants.find((v) => v.id === t.winner)?.traits.titleStyle === "question").length;
+    return tests.length >= 3 && wins / tests.length > 0.5;
+  })()],
   ["Upcoming content is after the last data day", D.scheduled.every((s) => s.scheduledAt.slice(0, 10) > D.meta.today)],
   ["Trends lists have 10 rows each", D.trends.podcasts.length === 10 && D.trends.clips.length === 10],
 ];

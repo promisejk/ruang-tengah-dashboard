@@ -18,7 +18,8 @@
   "ctr": "Episodes: impressions click-through rate. Shorts: share of Shorts-feed impressions that were viewed.",
   "retention": "Percent of viewers still watching at the start, 3s, 30s and at 25/50/75/100% of the video. s30 is null for Shorts under 30s.",
   "trafficSources": "Share of lifetime views by source; sums to 1.",
-  "clicksToEpisode": "Shorts only: clicks from the Short's related-video link to its parent episode.",
+  "clicksToEpisode": "Shorts: taps on the Short's related-video link to its parent episode. Reels and carousels: link-in-bio clicks to the episode. Both are counted in the episode's dailyViews.",
+  "abTests": "Like YouTube Test & Compare: up to 3 variants with equal impressions; the winner has the highest watch time share and leads by 3+ points. status: running, winner or inconclusive.",
   "igEngagementRate": "(likes + comments + shares + saves) / reach, computed from sums.",
   "igPostMetrics": "Lifetime totals as of 30 Nov 2026, attributed to the publish date.",
   "catalogViews": "Views on videos published before 1 Jun 2026."

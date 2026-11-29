@@ -23,6 +23,9 @@
   5. Shorts get most traffic from the Shorts feed, episodes from suggested and browse
   6. Some older videos get a second wave weeks later (the algorithm starts
      suggesting them again), a few of them in the last week of November
+  7. The team cuts more clips from episodes that are already doing well
+  8. Clicks from Shorts and Reels to the full episode count as real views
+     on that episode (so channel totals still add up)
 */
 import { writeFileSync, mkdirSync } from "node:fs";
 
@@ -175,6 +178,9 @@ episodeDays.forEach((day, i) => {
   const [hour, minute] = viral ? [19, 0] : slot("episode");
   const [guest, role] = GUESTS[i % GUESTS.length];
   const topic = viral ? VIRAL_TITLE : topicPool.splice(Math.floor(rand() * topicPool.length), 1)[0];
+  // How strong the episode is, decided up front so the team can "see" it
+  // when choosing what to clip (pattern 7). CTR feeds into it (pattern 4).
+  const ctr = viral ? 0.098 : clamp(0.052 + gaussian() * 0.009, 0.032, 0.08);
   videos.push({
     id: `yt-ep-${String(epNo).padStart(3, "0")}`,
     type: "episode",
@@ -186,6 +192,8 @@ episodeDays.forEach((day, i) => {
     _day: day,
     _hour: hour,
     _viral: viral,
+    _ctr: ctr,
+    _strength: (ctr / 0.052) * logNoise(0.3),
   });
   epNo++;
 });
@@ -198,17 +206,23 @@ function nextHook(ep) {
   if (!hookQueues.has(ep.id)) hookQueues.set(ep.id, shuffle(SHORT_HOOKS.map((_, i) => i)));
   return SHORT_HOOKS[hookQueues.get(ep.id).shift()];
 }
+// Pattern 7: pick between the two latest episodes, favouring the stronger one
+function pickStrong(list) {
+  if (list.length === 1) return list[0];
+  const w = list.map((e, i) => Math.pow(e._strength, 3) * (i === list.length - 1 ? 1.3 : 1));
+  let r = rand() * w.reduce((a, b) => a + b, 0);
+  for (let i = 0; i < list.length; i++) if ((r -= w[i]) <= 0) return list[i];
+  return list.at(-1);
+}
 let shortNo = 1;
 for (let w = 0; w < 27; w++) {
   const days = pickDistinct([0, 1, 2, 3, 4, 5, 6].map((x) => w * 7 + x).filter((d) => d < DAYS), 5);
   for (const day of days) {
     const earlier = episodes.filter((e) => e._day < day);
     if (!earlier.length) continue;
-    const latest = earlier.at(-1);
     const viralEp = episodes.find((e) => e._viral);
-    let parent = latest;
+    let parent = pickStrong(earlier.slice(-2));
     if (day > VIRAL_DAY && day - VIRAL_DAY <= 12 && rand() < 0.7) parent = viralEp;
-    else if (earlier.length > 1 && rand() < 0.2) parent = earlier.at(-2);
     const [hour, minute] = slot("short");
     videos.push({
       id: `yt-sh-${String(shortNo).padStart(3, "0")}`,
@@ -280,9 +294,7 @@ for (const v of videos) {
   if (v.type === "episode") {
     v.durationSec = Math.round(between(45, 80) * 60);
     v.retention = retentionEpisode(v._viral);
-    const ctr = v._viral ? 0.098 : clamp(0.052 + gaussian() * 0.009, 0.032, 0.08);
-    v._ctr = ctr;
-    lifetime = 32000 * ytScale(v._day) * tf * (ctr / 0.052) * logNoise(0.3) * (v._viral ? 16 : 1);
+    lifetime = 32000 * ytScale(v._day) * tf * v._strength * (v._viral ? 16 : 1);
   } else {
     v.durationSec = Math.round(between(22, 58));
     v.retention = retentionShort(v.durationSec);
@@ -314,6 +326,91 @@ for (const v of videos) {
 const lateCandidates = videos.filter((v) => !v._viral && v._day < DAYS - 28);
 for (const v of pickDistinct(lateCandidates.map((_, i) => i), 4).map((i) => lateCandidates[i])) {
   addWave(v, Math.floor(between(DAYS - 12, DAYS - 9)), between(0.2, 0.45));
+}
+
+// ---------- Instagram: posts ----------
+const igPosts = [];
+let reelNo = 1;
+let carNo = 1;
+const viralEp = episodes.find((e) => e._viral);
+let viralReelDone = false;
+for (let w = 0; w < 27; w++) {
+  const weekDays = [0, 1, 2, 3, 4, 5, 6].map((x) => w * 7 + x).filter((d) => d < DAYS);
+  for (const day of pickDistinct(weekDays, Math.min(4, weekDays.length))) {
+    const earlier = episodes.filter((e) => e._day < day);
+    let parent = earlier.length && rand() < 0.85 ? pickStrong(earlier.slice(-2)) : null;
+    if (day > VIRAL_DAY && day - VIRAL_DAY <= 10 && rand() < 0.6) parent = viralEp;
+    let [hour, minute] = slot("reel");
+    let mult = 1;
+    if (parent?._viral && !viralReelDone) {
+      [hour, minute] = [20, 0];
+      mult = 12;
+      viralReelDone = true;
+    } else if (parent?._viral) mult = 2.5;
+    igPosts.push({
+      id: `ig-reel-${String(reelNo++).padStart(3, "0")}`,
+      type: "reel",
+      caption: parent ? `${pick(REEL_HOOKS)}: ${parent.topic}` : `${pick(REEL_HOOKS)} (behind the scenes)`,
+      publishedAt: iso(day, hour, minute),
+      parentEpisodeId: parent?.id ?? null,
+      _day: day, _hour: hour, _mult: mult,
+    });
+  }
+  for (const day of pickDistinct(weekDays, Math.min(2, weekDays.length))) {
+    const earlier = episodes.filter((e) => e._day < day);
+    const parent = earlier.length && rand() < 0.5 ? earlier.at(-1) : null;
+    const [hour, minute] = slot("carousel");
+    igPosts.push({
+      id: `ig-car-${String(carNo++).padStart(3, "0")}`,
+      type: "carousel",
+      caption: parent ? `${pick(CAROUSEL_THEMES)}: ${parent.topic}` : pick(CAROUSEL_THEMES),
+      publishedAt: iso(day, hour, minute),
+      parentEpisodeId: parent?.id ?? null,
+      _day: day, _hour: hour, _mult: 1,
+    });
+  }
+}
+igPosts.sort((a, b) => a.publishedAt.localeCompare(b.publishedAt));
+
+const SPLIT = {
+  reel: { likes: 0.72, comments: 0.06, shares: 0.12, saves: 0.1 },
+  carousel: { likes: 0.55, comments: 0.05, shares: 0.1, saves: 0.3 },
+};
+for (const p of igPosts) {
+  const tf = timeFactor(p._day, p._hour);
+  const reel = p.type === "reel";
+  p.reach = Math.round((reel ? 11000 : 7000) * igScale(p._day) * tf * logNoise(reel ? 0.5 : 0.4) * p._mult);
+  p.views = Math.round(p.reach * (reel ? between(1.4, 1.9) : between(1.6, 2.4)));
+  const er = (0.064 + (0.01 * p._day) / DAYS) * (reel ? 1 : 1.12) * Math.sqrt(tf) * clamp(1 + gaussian() * 0.12, 0.7, 1.35);
+  const eng = p.reach * er;
+  for (const [k, share] of Object.entries(SPLIT[p.type])) p[k] = Math.round(eng * share * logNoise(0.12));
+}
+
+// ---------- Pattern 8: clicks from clips become episode views ----------
+const videoById = new Map(videos.map((v) => [v.id, v]));
+function addReferral(ep, day, clicks) {
+  const i = day - ep._day;
+  if (i >= 0 && i < ep.dailyViews.length) {
+    ep.dailyViews[i] += clicks;
+    return clicks;
+  }
+  return 0;
+}
+// Shorts: a share of each day's Short viewers tap through to the episode
+for (const v of videos.filter((x) => x.type === "short")) {
+  const rate = between(0.01, 0.03);
+  const ep = videoById.get(v.parentEpisodeId);
+  v.clicksToEpisode = v.dailyViews.reduce((total, views, i) => total + addReferral(ep, v._day + i, Math.round(views * rate)), 0);
+}
+// Reels and carousels: link-in-bio clicks, spread over 3 days
+for (const p of igPosts) {
+  if (!p.parentEpisodeId) {
+    p.clicksToEpisode = null;
+    continue;
+  }
+  const ep = videoById.get(p.parentEpisodeId);
+  const total = p.views * (p.type === "reel" ? between(0.003, 0.008) : between(0.001, 0.003));
+  p.clicksToEpisode = [0.6, 0.3, 0.1].reduce((sum, share, i) => sum + addReferral(ep, p._day + i, Math.round(total * share)), 0);
 }
 
 // ---------- YouTube: channel per day ----------
@@ -366,65 +463,6 @@ for (const v of videos) {
     shares: Math.round(views * (ep ? 0.003 : 0.004) * logNoise(0.25)),
     subsGained: Math.round(views * v._subRate * subK),
   };
-  if (!ep) v.clicksToEpisode = Math.round(views * between(0.01, 0.03));
-}
-
-// ---------- Instagram: posts ----------
-const igPosts = [];
-let reelNo = 1;
-let carNo = 1;
-const viralEp = episodes.find((e) => e._viral);
-let viralReelDone = false;
-for (let w = 0; w < 27; w++) {
-  const weekDays = [0, 1, 2, 3, 4, 5, 6].map((x) => w * 7 + x).filter((d) => d < DAYS);
-  for (const day of pickDistinct(weekDays, Math.min(4, weekDays.length))) {
-    const earlier = episodes.filter((e) => e._day < day);
-    let parent = earlier.length && rand() < 0.85 ? earlier.at(-1) : null;
-    if (day > VIRAL_DAY && day - VIRAL_DAY <= 10 && rand() < 0.6) parent = viralEp;
-    let [hour, minute] = slot("reel");
-    let mult = 1;
-    if (parent?._viral && !viralReelDone) {
-      [hour, minute] = [20, 0];
-      mult = 12;
-      viralReelDone = true;
-    } else if (parent?._viral) mult = 2.5;
-    igPosts.push({
-      id: `ig-reel-${String(reelNo++).padStart(3, "0")}`,
-      type: "reel",
-      caption: parent ? `${pick(REEL_HOOKS)}: ${parent.topic}` : `${pick(REEL_HOOKS)} (behind the scenes)`,
-      publishedAt: iso(day, hour, minute),
-      parentEpisodeId: parent?.id ?? null,
-      _day: day, _hour: hour, _mult: mult,
-    });
-  }
-  for (const day of pickDistinct(weekDays, Math.min(2, weekDays.length))) {
-    const earlier = episodes.filter((e) => e._day < day);
-    const parent = earlier.length && rand() < 0.5 ? earlier.at(-1) : null;
-    const [hour, minute] = slot("carousel");
-    igPosts.push({
-      id: `ig-car-${String(carNo++).padStart(3, "0")}`,
-      type: "carousel",
-      caption: parent ? `${pick(CAROUSEL_THEMES)}: ${parent.topic}` : pick(CAROUSEL_THEMES),
-      publishedAt: iso(day, hour, minute),
-      parentEpisodeId: parent?.id ?? null,
-      _day: day, _hour: hour, _mult: 1,
-    });
-  }
-}
-igPosts.sort((a, b) => a.publishedAt.localeCompare(b.publishedAt));
-
-const SPLIT = {
-  reel: { likes: 0.72, comments: 0.06, shares: 0.12, saves: 0.1 },
-  carousel: { likes: 0.55, comments: 0.05, shares: 0.1, saves: 0.3 },
-};
-for (const p of igPosts) {
-  const tf = timeFactor(p._day, p._hour);
-  const reel = p.type === "reel";
-  p.reach = Math.round((reel ? 11000 : 7000) * igScale(p._day) * tf * logNoise(reel ? 0.5 : 0.4) * p._mult);
-  p.views = Math.round(p.reach * (reel ? between(1.4, 1.9) : between(1.6, 2.4)));
-  const er = (0.064 + (0.01 * p._day) / DAYS) * (reel ? 1 : 1.12) * Math.sqrt(tf) * clamp(1 + gaussian() * 0.12, 0.7, 1.35);
-  const eng = p.reach * er;
-  for (const [k, share] of Object.entries(SPLIT[p.type])) p[k] = Math.round(eng * share * logNoise(0.12));
 }
 
 // ---------- Instagram: stories ----------
@@ -541,40 +579,88 @@ const kpiTargets = MONTHS.map((month, i) => ({
   igEngagementRate: 0.07,
 }));
 
-// ---------- A/B tests (thumbnail and title tests on episodes) ----------
-const THUMBS = [
-  ["Guest close-up, big yellow text", "Host and guest laughing, no text"],
-  ["Shocked face, 3-word hook", "Clean portrait, episode number"],
-  ["Text on dark background", "Guest holding a prop"],
+// ---------- A/B tests (like YouTube's "Test & Compare") ----------
+/*
+  Up to 3 variants per video, each shown to an equal share of viewers.
+  The winner is the variant with the highest share of watch time (what
+  YouTube uses), not CTR: a clickbait title can win clicks and lose watch time.
+  Tests run up to 14 days. Patterns built in (with noise):
+  - question-style titles get more clicks and keep viewers a bit longer
+  - guest close-up thumbnails beat text-heavy ones on watch time
+*/
+const TITLE_STYLES = {
+  question: (t) => (t.endsWith("?") ? t : `${t}: wajar nggak sih?`),
+  statement: (t) => t.replace(/\?$/, ""),
+  number: (t) => `3 hal soal ${t.replace(/\?$/, "").replace(/^./, (c) => c.toLowerCase())}`,
+  quote: (t) => `"Gue nyesel nggak tahu dari dulu": ${t.replace(/\?$/, "")}`,
+};
+const THUMB_STYLES = {
+  "guest-closeup": { text: (ep) => ep.guest.name.split(" ")[0].toUpperCase(), colors: ["#2f3e5c", "#3f6b5a"] },
+  "text-heavy": { text: (ep) => ep.topic.replace(/\?$/, "").split(" ").slice(0, 3).join(" ").toUpperCase(), colors: ["#c9a227", "#8a4b3c"] },
+  "no-text": { text: () => "", colors: ["#5b4b8a", "#7d8590"] },
+};
+const CTR_LIFT = { question: 1.12, statement: 1, number: 1.06, quote: 1.03, "guest-closeup": 1.08, "text-heavy": 1.04, "no-text": 0.95 };
+const WATCH_LIFT = { question: 1.05, statement: 1, number: 0.98, quote: 0.97, "guest-closeup": 1.06, "text-heavy": 0.93, "no-text": 1 };
+// What each test compares: [element, variants as [titleStyle, thumbStyle]]
+const TEST_PLANS = [
+  ["title", [["statement", "guest-closeup"], ["question", "guest-closeup"]]],
+  ["thumbnail", [["statement", "text-heavy"], ["statement", "guest-closeup"], ["statement", "no-text"]]],
+  ["title", [["number", "text-heavy"], ["question", "text-heavy"], ["statement", "text-heavy"]]],
+  ["title and thumbnail", [["question", "guest-closeup"], ["quote", "text-heavy"]]],
+  ["thumbnail", [["question", "guest-closeup"], ["question", "text-heavy"]]],
+  ["title", [["quote", "guest-closeup"], ["question", "guest-closeup"], ["number", "guest-closeup"]]],
+  ["title", [["statement", "no-text"], ["question", "no-text"]]],
+  ["thumbnail", [["number", "text-heavy"], ["number", "guest-closeup"], ["number", "no-text"]]],
 ];
-function zTest(c1, n1, c2, n2) {
-  const p = (c1 + c2) / (n1 + n2);
-  const se = Math.sqrt(p * (1 - p) * (1 / n1 + 1 / n2));
-  return se === 0 ? 0 : (c1 / n1 - c2 / n2) / se;
-}
-const testEpisodes = episodes.filter((_, i) => i % 6 === 2).slice(0, 8);
+// 6 finished tests spread over the period, 2 still running on the latest episodes
+const testEpisodes = [
+  ...episodes.filter((e, i) => i % 8 === 3 && !e._viral && e._day < DAYS - 21).slice(0, 6),
+  ...episodes.slice(-2),
+];
 const abTests = testEpisodes.map((ep, i) => {
-  const element = i % 2 === 0 ? "thumbnail" : "title";
-  const labels =
-    element === "thumbnail" ? pick(THUMBS) : [ep.topic, `${ep.topic.replace(/\?$/, "")}? ${pick(["Ini jawabannya", "Kata HR", "Cerita jujur"])}`];
-  const totalImpr = Math.round((ep.totals.impressions * 0.4) / 1000) * 1000;
-  const variants = labels.map((label, k) => {
-    const impressions = Math.round(totalImpr / labels.length);
-    const ctr = ep._ctr * (k === 0 ? 1 : 1 + between(-0.2, 0.35));
-    return { id: String.fromCharCode(65 + k), label, impressions, clicks: Math.round(impressions * ctr), ctr: 0 };
+  const [element, plan] = TEST_PLANS[i];
+  const endDay = ep._day + 14;
+  const running = endDay > DAYS - 1;
+  const days = Math.min(14, DAYS - ep._day);
+  const totalImpr = Math.round(ep._ctr > 0 ? (32000 * ytScale(ep._day) * ep._strength * (days / 14) * 0.9) / ep._ctr : 0);
+  const variants = plan.map(([titleStyle, thumbStyle], k) => {
+    const impressions = Math.round(totalImpr / plan.length);
+    const ctr = ep._ctr * CTR_LIFT[titleStyle] * CTR_LIFT[thumbStyle] * clamp(1 + gaussian() * 0.05, 0.85, 1.15);
+    const clicks = Math.round(impressions * ctr);
+    const thumb = THUMB_STYLES[thumbStyle];
+    return {
+      id: String.fromCharCode(65 + k),
+      label: `${titleStyle} title, ${thumbStyle.replace("-", " ")} thumbnail`,
+      title: TITLE_STYLES[titleStyle](ep.topic),
+      thumbnailText: thumb.text(ep),
+      thumbnailColor: thumb.colors[k % thumb.colors.length],
+      traits: { titleStyle, thumbnailStyle: thumbStyle },
+      impressions,
+      clicks,
+      ctr: round4(clicks / impressions),
+      _watch: clicks * WATCH_LIFT[titleStyle] * WATCH_LIFT[thumbStyle] * clamp(1 + gaussian() * 0.04, 0.9, 1.1),
+    };
   });
-  variants.forEach((v) => (v.ctr = round4(v.clicks / v.impressions)));
-  const [best, second] = [...variants].sort((a, b) => b.ctr - a.ctr);
-  const z = zTest(best.clicks, best.impressions, second.clicks, second.impressions);
+  const totalWatch = variants.reduce((a, v) => a + v._watch, 0);
+  for (const v of variants) {
+    v.watchTimeShare = round4(v._watch / totalWatch);
+    delete v._watch;
+  }
+  const ranked = [...variants].sort((a, b) => b.watchTimeShare - a.watchTimeShare);
+  const lead = ranked[0].watchTimeShare - ranked[1].watchTimeShare;
+  // YouTube only names a winner when the lead is clear; 3 points is our bar
+  const status = running ? "running" : lead >= 0.03 ? "winner" : "inconclusive";
   return {
     id: `ab-${String(i + 1).padStart(2, "0")}`,
     videoId: ep.id,
     element,
     startDate: dateOf(ep._day),
-    endDate: dateOf(Math.min(DAYS - 1, ep._day + 14)),
+    endDate: dateOf(endDay), // planned end; running tests end after 30 Nov
+    status,
+    decidedBy: "watchTimeShare",
     variants,
-    winner: Math.abs(z) >= 1.96 ? best.id : null,
-    zScore: Math.round(z * 100) / 100,
+    winner: status === "winner" ? ranked[0].id : null,
+    leadPts: round4(lead),
   };
 });
 
@@ -617,7 +703,8 @@ write("meta.json", {
     ctr: "Episodes: impressions click-through rate. Shorts: share of Shorts-feed impressions that were viewed.",
     retention: "Percent of viewers still watching at the start, 3s, 30s and at 25/50/75/100% of the video. s30 is null for Shorts under 30s.",
     trafficSources: "Share of lifetime views by source; sums to 1.",
-    clicksToEpisode: "Shorts only: clicks from the Short's related-video link to its parent episode.",
+    clicksToEpisode: "Shorts: taps on the Short's related-video link to its parent episode. Reels and carousels: link-in-bio clicks to the episode. Both are counted in the episode's dailyViews.",
+    abTests: "Like YouTube Test & Compare: up to 3 variants with equal impressions; the winner has the highest watch time share and leads by 3+ points. status: running, winner or inconclusive.",
     igEngagementRate: "(likes + comments + shares + saves) / reach, computed from sums.",
     igPostMetrics: "Lifetime totals as of 30 Nov 2026, attributed to the publish date.",
     catalogViews: "Views on videos published before 1 Jun 2026.",
