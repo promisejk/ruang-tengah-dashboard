@@ -79,7 +79,7 @@ export const NAV = [
         path: "/tools/content-package", label: "Content Package", icon: PackageOpen, phase: 3,
         subtitle: "Turn an episode transcript into a ready-made prompt for titles, thumbnail text, clips, descriptions and captions.",
       },
-      { path: "/tools/comments", label: "Comments", icon: MessagesSquare, phase: 3, subtitle: "" },
+      { path: "/tools/comments", label: "Comments", icon: MessagesSquare, phase: 3, subtitle: "Agent last ran 30 Nov 2026, 08:00 WIB · Simulated agent output" },
     ],
   },
   {

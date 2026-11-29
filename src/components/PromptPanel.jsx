@@ -3,30 +3,12 @@ import { Copy, Check, ArrowUpRight, Sparkles } from "lucide-react";
 import Card from "./Card.jsx";
 import EmptyState from "./EmptyState.jsx";
 import { int } from "../lib/format.js";
+import { copyText } from "../lib/clipboard.js";
 
 /*
   Right-hand card of every tool. Empty until a prompt is built, then
   shows the prompt, its length, a Copy button and a link to Claude.
 */
-async function copyText(text) {
-  try {
-    await navigator.clipboard.writeText(text);
-    return true;
-  } catch {
-    // Fallback for browsers or pages where the Clipboard API is blocked
-    const area = document.createElement("textarea");
-    area.value = text;
-    area.setAttribute("readonly", "");
-    area.style.position = "fixed";
-    area.style.opacity = "0";
-    document.body.appendChild(area);
-    area.select();
-    const ok = document.execCommand("copy");
-    area.remove();
-    return ok;
-  }
-}
-
 export default function PromptPanel({ prompt, emptyHint }) {
   const [state, setState] = useState("idle"); // idle | copied | failed
   const timer = useRef(null);
