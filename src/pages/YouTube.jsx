@@ -7,6 +7,7 @@ import StatCard from "../components/StatCard.jsx";
 import Card from "../components/Card.jsx";
 import FadeIn from "../components/FadeIn.jsx";
 import RankedList from "../components/RankedList.jsx";
+import RetentionSection from "../components/RetentionSection.jsx";
 import { LineTrend, HBarList } from "../components/charts.jsx";
 import { Segmented } from "../components/Form.jsx";
 import { COLORS } from "../config.js";
@@ -87,6 +88,10 @@ export default function YouTube({ page }) {
           <TopViewed />
           <TopRisers />
         </FadeIn>
+      </div>
+
+      <div className="mt-8">
+        <RetentionSection />
       </div>
     </>
   );
