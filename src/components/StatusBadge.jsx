@@ -1,4 +1,4 @@
-import { CircleCheck, CircleAlert, CircleX, CircleDot, Trophy, Minus, Reply, CalendarClock, ShieldAlert } from "lucide-react";
+import { CircleCheck, CircleAlert, CircleX, CircleDot, Trophy, Minus } from "lucide-react";
 
 /*
   Small pill with an icon and a word. Color is never the only signal:
@@ -21,11 +21,6 @@ const PRESETS = {
   strong: { tone: "good", icon: CircleCheck, label: "Strong" },
   average: { tone: "warn", icon: Minus, label: "Average" },
   weak: { tone: "bad", icon: CircleX, label: "Weak" },
-  // DM priorities
-  "reply-today": { tone: "accent", icon: Reply, label: "Reply today" },
-  "this-week": { tone: "warn", icon: CalendarClock, label: "This week" },
-  "no-reply": { tone: "neutral", icon: Minus, label: "No reply needed" },
-  scam: { tone: "bad", icon: ShieldAlert, label: "Scam, no reply" },
 };
 
 export default function StatusBadge({ status, label }) {

@@ -14,14 +14,14 @@ import Trends from "./pages/Trends.jsx";
 import Clips from "./pages/Clips.jsx";
 import ABTesting from "./pages/ABTesting.jsx";
 import ContentPackage from "./pages/ContentPackage.jsx";
-import DmSummary from "./pages/DmSummary.jsx";
+import Comments from "./pages/Comments.jsx";
 
 /*
   App = the frame (sidebar + top bar) plus the router.
   The router swaps the page inside the frame based on the URL, so every
   page has its own link (/youtube, /calendar) that can be shared.
 */
-const BUILT = { "/": Overview, "/youtube": YouTube, "/instagram": Instagram, "/calendar": Calendar, "/trends": Trends, "/clips": Clips, "/ab-testing": ABTesting, "/tools/content-package": ContentPackage, "/tools/dm-summary": DmSummary };
+const BUILT = { "/": Overview, "/youtube": YouTube, "/instagram": Instagram, "/calendar": Calendar, "/trends": Trends, "/clips": Clips, "/ab-testing": ABTesting, "/tools/content-package": ContentPackage, "/tools/comments": Comments };
 
 export default function App() {
   return (
@@ -75,6 +75,7 @@ function Frame() {
               />
             );
           })}
+          <Route path="/tools/dm-summary" element={<Navigate to="/tools/comments" replace />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>

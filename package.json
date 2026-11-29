@@ -10,7 +10,8 @@
     "data": "node scripts/generate-data.mjs",
     "check": "node scripts/check-data.mjs",
     "patterns": "node scripts/test-patterns.mjs",
-    "prompts": "node scripts/test-prompts.mjs"
+    "prompts": "node scripts/test-prompts.mjs",
+    "comments": "node scripts/test-comments.mjs"
   },
   "dependencies": {
     "@fontsource-variable/plus-jakarta-sans": "^5.3.0",

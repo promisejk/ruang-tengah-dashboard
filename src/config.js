@@ -13,7 +13,7 @@ import {
   CalendarDays,
   TrendingUp,
   PackageOpen,
-  MessageSquareText,
+  MessagesSquare,
   FileBarChart,
 } from "lucide-react";
 
@@ -79,10 +79,7 @@ export const NAV = [
         path: "/tools/content-package", label: "Content Package", icon: PackageOpen, phase: 3,
         subtitle: "Turn an episode transcript into a ready-made prompt for titles, thumbnail text, clips, descriptions and captions.",
       },
-      {
-        path: "/tools/dm-summary", label: "DM Summary", icon: MessageSquareText, phase: 3,
-        subtitle: "Turn a batch of DMs and comments into a prompt that sorts them by priority, finds themes and drafts replies.",
-      },
+      { path: "/tools/comments", label: "Comments", icon: MessagesSquare, phase: 3, subtitle: "" },
     ],
   },
   {
