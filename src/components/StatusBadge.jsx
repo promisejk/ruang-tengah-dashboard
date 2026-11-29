@@ -1,4 +1,4 @@
-import { CircleCheck, CircleAlert, CircleX, CircleDot, Trophy, Minus } from "lucide-react";
+import { CircleCheck, CircleAlert, CircleX, CircleDot, Trophy, Minus, ShieldAlert, ShieldQuestion } from "lucide-react";
 
 /*
   Small pill with an icon and a word. Color is never the only signal:
@@ -21,6 +21,9 @@ const PRESETS = {
   strong: { tone: "good", icon: CircleCheck, label: "Strong" },
   average: { tone: "warn", icon: Minus, label: "Average" },
   weak: { tone: "bad", icon: CircleX, label: "Weak" },
+  // Judol Shield confidence
+  "confidence-high": { tone: "bad", icon: ShieldAlert, label: "High confidence" },
+  "confidence-medium": { tone: "warn", icon: ShieldQuestion, label: "Medium confidence" },
 };
 
 export default function StatusBadge({ status, label }) {

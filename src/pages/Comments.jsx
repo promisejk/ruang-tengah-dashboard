@@ -122,6 +122,7 @@ export default function Comments({ page }) {
             setOverrides({}); // a new mode starts from the agent's own decisions
           }}
           mod={mod}
+          overrides={overrides}
           inScope={inScope}
           setOverride={(id, action) => setOverrides((o) => ({ ...o, [id]: action }))}
           videoLabel={videoLabel}
