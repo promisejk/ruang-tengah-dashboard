@@ -1,5 +1,6 @@
-import { useEffect, useMemo, useState } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { flushSync } from "react-dom";
+import { ChevronLeft, ChevronRight, Play, Download, X } from "lucide-react";
 import PageHeader from "../components/PageHeader.jsx";
 import { Segmented } from "../components/Form.jsx";
 import { SlideFrame, Slide, SLIDES } from "../components/report/Slides.jsx";
@@ -25,11 +26,56 @@ export default function Report({ page }) {
   const last = SLIDES.length - 1;
   const go = (i) => setIndex(Math.max(0, Math.min(last, i)));
 
+  // ---------- Present mode (Fullscreen API) ----------
+  const stage = useRef(null);
+  const [presenting, setPresenting] = useState(false);
+  const present = async () => {
+    setPresenting(true);
+    try {
+      await stage.current?.requestFullscreen?.();
+    } catch {
+      /* Fullscreen blocked (e.g. iPhone Safari): the overlay below still fills the window */
+    }
+  };
+  const stopPresenting = () => {
+    if (document.fullscreenElement) document.exitFullscreen();
+    setPresenting(false);
+  };
+  useEffect(() => {
+    // Escape in fullscreen is handled by the browser; this keeps our state in sync
+    const onChange = () => !document.fullscreenElement && setPresenting(false);
+    document.addEventListener("fullscreenchange", onChange);
+    return () => document.removeEventListener("fullscreenchange", onChange);
+  }, []);
+
+  // ---------- Download PDF (browser print) ----------
+  // The print copy of the deck is only mounted while printing, laid out at
+  // full size so the charts can measure themselves.
+  const [printing, setPrinting] = useState(false);
+  useEffect(() => {
+    const before = () => flushSync(() => setPrinting(true)); // also covers Cmd+P
+    const after = () => setPrinting(false);
+    window.addEventListener("beforeprint", before);
+    window.addEventListener("afterprint", after);
+    return () => {
+      window.removeEventListener("beforeprint", before);
+      window.removeEventListener("afterprint", after);
+    };
+  }, []);
+  const downloadPdf = () => {
+    flushSync(() => setPrinting(true));
+    requestAnimationFrame(() => requestAnimationFrame(() => window.print()));
+  };
+
   useEffect(() => {
     const onKey = (e) => {
       if (ignoreKeys(e) || e.metaKey || e.ctrlKey || e.altKey) return;
-      if (e.key === "ArrowRight") setIndex((i) => Math.min(last, i + 1));
+      if (e.key === "ArrowRight" || (e.key === " " && document.fullscreenElement)) {
+        e.preventDefault();
+        setIndex((i) => Math.min(last, i + 1));
+      }
       if (e.key === "ArrowLeft") setIndex((i) => Math.max(0, i - 1));
+      if (e.key === "Escape") setPresenting(false);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -37,10 +83,20 @@ export default function Report({ page }) {
 
   return (
     <>
-      <PageHeader icon={page.icon} title={`${page.label} · ${r.monthLong}`} subtitle={page.subtitle} />
+      <div className="print:hidden">
+      <PageHeader icon={page.icon} title={`${page.label} · ${r.monthLong}`} subtitle={page.subtitle}>
+        <div className="flex gap-2">
+          <button type="button" onClick={present} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-accent px-4 text-sm font-semibold text-white shadow-card transition-colors hover:bg-accent-hover">
+            <Play size={16} aria-hidden /> Present
+          </button>
+          <button type="button" onClick={downloadPdf} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-line bg-card px-4 text-sm font-semibold text-accent shadow-card transition-colors hover:bg-accent-soft">
+            <Download size={16} aria-hidden /> Download PDF
+          </button>
+        </div>
+      </PageHeader>
 
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
           <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">Month</span>
           <Segmented label="Report month" options={MONTH_OPTIONS} value={ym} onChange={setYm} />
         </div>
@@ -87,6 +143,45 @@ export default function Report({ page }) {
           ))}
         </ol>
       </nav>
+      <p className="mt-2 text-xs text-muted">Download PDF opens your browser's print window: choose "Save as PDF". Each slide becomes one landscape page.</p>
+      </div>
+
+      {/* Present mode: the element that goes fullscreen. Click or arrow keys to advance. */}
+      <div
+        ref={stage}
+        className={presenting ? "fixed inset-0 z-50 flex flex-col bg-black print:hidden" : "hidden"}
+        onClick={(e) => {
+          if (e.target.closest("button")) return;
+          go(index + 1);
+        }}
+      >
+        {presenting && (
+          <>
+            <div className="min-h-0 flex-1 p-[2vmin]">
+              <SlideFrame fit="contain">
+                <Slide r={r} index={index} />
+              </SlideFrame>
+            </div>
+            <div className="flex items-center justify-center gap-4 pb-3 text-sm text-white/60">
+              <button type="button" onClick={() => go(index - 1)} aria-label="Previous slide" className="grid h-10 w-10 place-items-center rounded-full hover:bg-white/10"><ChevronLeft size={20} aria-hidden /></button>
+              <span className="tabular-nums">{index + 1} / {SLIDES.length}</span>
+              <button type="button" onClick={() => go(index + 1)} aria-label="Next slide" className="grid h-10 w-10 place-items-center rounded-full hover:bg-white/10"><ChevronRight size={20} aria-hidden /></button>
+              <button type="button" onClick={stopPresenting} aria-label="Exit presentation" className="ml-4 inline-flex h-10 items-center gap-1.5 rounded-full px-3 hover:bg-white/10"><X size={18} aria-hidden /> Exit</button>
+            </div>
+          </>
+        )}
+      </div>
+
+      {/* Print copy: every slide at full size, one per page. Off screen until printing. */}
+      {printing && (
+        <div className="print-deck" aria-hidden>
+          {SLIDES.map((s, i) => (
+            <div key={s.key} className="print-slide">
+              <Slide r={r} index={i} />
+            </div>
+          ))}
+        </div>
+      )}
     </>
   );
 }

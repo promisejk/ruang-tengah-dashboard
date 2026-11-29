@@ -63,7 +63,7 @@ export default function WelcomeDialog({ open, onClose }) {
       onClick={(e) => {
         if (e.target === ref.current) close(); // click on the dimmed area around the box
       }}
-      className="m-auto w-[calc(100%-2rem)] max-w-[30rem] overflow-visible bg-transparent p-0 backdrop:bg-ink/25 backdrop:backdrop-blur-[6px]"
+      className="m-auto w-[calc(100%-2rem)] max-w-[30rem] print:hidden overflow-visible bg-transparent p-0 backdrop:bg-ink/25 backdrop:backdrop-blur-[6px]"
     >
       {open && (
         <motion.div

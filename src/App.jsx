@@ -45,9 +45,9 @@ function Frame() {
   const { pathname } = useLocation();
 
   return (
-    <div className="min-h-screen lg:pl-64">
+    <div className="min-h-screen lg:pl-64 print:p-0">
       {/* Desktop sidebar */}
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 border-r border-line bg-card lg:block">
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 border-r border-line bg-card lg:block print:!hidden">
         <Sidebar onAbout={openAbout} />
       </aside>
 
@@ -64,7 +64,7 @@ function Frame() {
       <TopBar onMenu={() => setMenuOpen(true)} />
       <WelcomeDialog open={welcomeOpen} onClose={() => setWelcomeOpen(false)} />
 
-      <main key={pathname} className="mx-auto max-w-7xl px-4 py-8 sm:px-8 sm:py-10">
+      <main key={pathname} className="mx-auto max-w-7xl px-4 py-8 sm:px-8 sm:py-10 print:m-0 print:max-w-none print:p-0">
         <Routes>
           {PAGES.map((page) => {
             const Page = BUILT[page.path];

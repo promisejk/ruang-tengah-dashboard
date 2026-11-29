@@ -73,3 +73,40 @@ body {
 .grid > * {
   min-width: 0;
 }
+
+/*
+  PRINT: "Download PDF" on the Monthly Report. Only the slides are
+  printed, one 16:9 slide per page (1280 x 720, the size they're
+  designed at). Everything else on the page is hidden.
+*/
+.print-deck {
+  position: fixed;
+  left: -20000px; /* laid out at full size but off screen until printing */
+  top: 0;
+}
+.print-slide {
+  width: 1280px;
+  height: 720px;
+  overflow: hidden;
+}
+@media print {
+  @page {
+    size: 1280px 720px;
+    margin: 0;
+  }
+  html,
+  body {
+    background: #fff !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .print-deck {
+    position: static;
+  }
+  .print-slide {
+    break-after: page;
+  }
+  .print-slide:last-child {
+    break-after: auto;
+  }
+}
