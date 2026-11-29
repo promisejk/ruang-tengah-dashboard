@@ -20,7 +20,7 @@ export default function ExampleOutput({ title, children }) {
 }
 
 // One section: heading, numbered options, and the "pick" line
-export function ExampleSection({ heading, options, extra, pick }) {
+export function ExampleSection({ heading, options, extra, pick, note }) {
   return (
     <section className="border-t border-line pt-5 first:border-t-0 first:pt-0">
       <h3 className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">{heading}</h3>
@@ -34,6 +34,7 @@ export function ExampleSection({ heading, options, extra, pick }) {
       </ol>
       {extra}
       {pick && <p className="mt-3 rounded-xl bg-accent-soft px-3.5 py-2.5 text-sm text-accent">{pick}</p>}
+      {note && <p className="mt-2 text-xs text-muted">{note}</p>}
     </section>
   );
 }

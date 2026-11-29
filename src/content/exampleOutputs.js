@@ -37,14 +37,16 @@ export const CONTENT_PACKAGE_EXAMPLE = {
         "Umur 24, kerja PNS, pulang jam 4 sore. Tapi suatu hari Arief nggak bisa nyalain motornya di parkiran kantor.\nDi Eps 138, Arief Nugroho cerita soal burnout yang dia diemin enam bulan, dan kenapa dia akhirnya nggak resign.\n\n12:04 Kerja aman, tapi ada yang salah\n12:36 Burnout bukan cuma soal lembur\n13:14 Tanda-tanda yang diabaikan\n14:18 Langkah pertama setelah parkiran\n14:36 Kenapa nggak resign\n15:15 Pesan buat kamu yang di posisi yang sama",
       ],
       tags: "burnout, burnout kerja, burnout umur 20an, kerja PNS, quarter life crisis, sunday scaries, kesehatan mental kerja, karier gen z, resign atau bertahan, podcast karier, podcast indonesia, ruang tengah podcast",
-      pick: "Showing 1 of 3 options. Dua baris pertama langsung masuk ke momen parkiran, jadi tetap kuat walau dipotong.",
+      pick: "Dua baris pertama langsung masuk ke momen parkiran, jadi tetap kuat walau dipotong.",
+      note: "Showing 1 of 3 options.",
     },
     {
       heading: "Instagram caption",
       options: [
         "Pulang jam 4 sore tiap hari, tapi tetap burnout di umur 24.\nArief diemin tandanya enam bulan karena takut dibilang nggak bersyukur.\nCapek lo tetap valid. Full episode di link bio.\n#burnout #kariergenz #podcastindonesia #ruangtengah",
       ],
-      pick: "Showing 1 of 3 options. Baris pertama kontras, baris terakhir jelas arahnya.",
+      pick: "Baris pertama kontras, baris terakhir jelas arahnya.",
+      note: "Showing 1 of 3 options.",
     },
   ],
 };

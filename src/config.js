@@ -22,6 +22,9 @@ export const PODCAST_FULL = "Ruang Tengah Podcast";
 export const APP_TITLE = "Ruang Tengah Command Center";
 export const HONESTY_LABEL = "Fictional podcast · Simulated data";
 
+// Darrel's portfolio site. Placeholder until Phase 4 (deploy), when the real URL goes here.
+export const PORTFOLIO_URL = "#";
+
 export const COLORS = {
   accent: "#3f64a9",
   accentSoft: "#eaf0f9",

@@ -1,5 +1,5 @@
 import { NavLink } from "react-router";
-import { Mic } from "lucide-react";
+import { Mic, Info } from "lucide-react";
 import { NAV, PODCAST, HONESTY_LABEL } from "../config.js";
 
 /*
@@ -7,7 +7,7 @@ import { NAV, PODCAST, HONESTY_LABEL } from "../config.js";
   is open, so the active item can get the soft accent background.
   `onNavigate` closes the menu on phones after a tap.
 */
-export default function Sidebar({ onNavigate }) {
+export default function Sidebar({ onNavigate, onAbout }) {
   return (
     <div className="flex h-full flex-col">
       <div className="flex items-center gap-3 px-5 pb-6 pt-6">
@@ -56,6 +56,13 @@ export default function Sidebar({ onNavigate }) {
           <span>Data through 30 Nov 2026 · WIB</span>
         </p>
         <p className="mt-1 pl-4">{HONESTY_LABEL}</p>
+        <button
+          type="button"
+          onClick={onAbout}
+          className="-ml-2 mt-2 inline-flex min-h-9 items-center gap-1.5 rounded-lg px-2 font-semibold text-accent transition-colors hover:bg-accent-soft"
+        >
+          <Info size={14} aria-hidden /> About this project
+        </button>
       </div>
     </div>
   );

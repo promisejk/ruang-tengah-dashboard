@@ -4,6 +4,7 @@ import { MotionConfig } from "motion/react";
 import { PAGES } from "./config.js";
 import Sidebar from "./components/Sidebar.jsx";
 import TopBar from "./components/TopBar.jsx";
+import WelcomeDialog, { hasSeenWelcome } from "./components/WelcomeDialog.jsx";
 import PlaceholderPage from "./pages/PlaceholderPage.jsx";
 import Overview from "./pages/Overview.jsx";
 import YouTube from "./pages/YouTube.jsx";
@@ -34,13 +35,19 @@ export default function App() {
 
 function Frame() {
   const [menuOpen, setMenuOpen] = useState(false);
+  // Welcome popup: open on the first visit only, reopened from the sidebar
+  const [welcomeOpen, setWelcomeOpen] = useState(() => !hasSeenWelcome());
+  const openAbout = () => {
+    setMenuOpen(false);
+    setWelcomeOpen(true);
+  };
   const { pathname } = useLocation();
 
   return (
     <div className="min-h-screen lg:pl-64">
       {/* Desktop sidebar */}
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 border-r border-line bg-card lg:block">
-        <Sidebar />
+        <Sidebar onAbout={openAbout} />
       </aside>
 
       {/* Phone/tablet sidebar, slides over the page */}
@@ -48,12 +55,13 @@ function Frame() {
         <div className="fixed inset-0 z-40 lg:hidden">
           <button className="absolute inset-0 bg-ink/30" aria-label="Close menu" onClick={() => setMenuOpen(false)} />
           <aside className="relative h-full w-72 bg-card shadow-pop">
-            <Sidebar onNavigate={() => setMenuOpen(false)} />
+            <Sidebar onNavigate={() => setMenuOpen(false)} onAbout={openAbout} />
           </aside>
         </div>
       )}
 
       <TopBar onMenu={() => setMenuOpen(true)} />
+      <WelcomeDialog open={welcomeOpen} onClose={() => setWelcomeOpen(false)} />
 
       <main key={pathname} className="mx-auto max-w-7xl px-4 py-8 sm:px-8 sm:py-10">
         <Routes>

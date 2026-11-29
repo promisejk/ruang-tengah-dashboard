@@ -75,17 +75,15 @@ export default function ContentPackage({ page }) {
 
               <CheckboxGroup legend="Outputs" options={opts(CONTENT_OUTPUTS)} value={outputs} onChange={setOutputs} />
 
-              <div className="flex flex-wrap gap-x-8 gap-y-5">
-                <div>
-                  <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-muted" id="cp-tone">Tone</p>
-                  <Segmented label="Tone" options={opts(TONES)} value={tone} onChange={setTone} />
-                </div>
-                <div>
-                  <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">Output language</p>
-                  <Segmented label="Output language" options={opts(LANGUAGES)} value={language} onChange={setLanguage} />
-                </div>
+              <div>
+                <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">Tone</p>
+                <Segmented label="Tone" options={opts(TONES)} value={tone} onChange={setTone} />
+                <p className="mt-2 text-xs leading-relaxed text-muted">{TONES[tone].hint}</p>
               </div>
-              <p className="-mt-3 text-xs text-muted">{TONES[tone].rule.split(": ").slice(1).join(": ")}</p>
+              <div>
+                <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">Output language</p>
+                <Segmented label="Output language" options={opts(LANGUAGES)} value={language} onChange={setLanguage} />
+              </div>
 
               <Field
                 label="Description template (optional)"
@@ -119,6 +117,7 @@ export default function ContentPackage({ page }) {
                 heading={s.heading}
                 options={s.options}
                 pick={s.pick}
+                note={s.note}
                 extra={s.tags && <p className="mt-3 text-sm text-body"><span className="font-semibold text-ink">Tags: </span>{s.tags}</p>}
               />
             ))}

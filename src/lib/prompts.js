@@ -20,14 +20,17 @@ export const CHANNEL_CONTEXT = [
 export const TONES = {
   santai: {
     label: "Santai",
+    hint: "Like friends talking. Light slang is fine, never cringe.",
     rule: "Santai (casual): sounds like friends talking. Light slang is fine (gue/lu, nggak, banget) but never cringe, never forced, and no slang the audience would roll their eyes at.",
   },
   informative: {
     label: "Informative",
+    hint: "Clear and direct. Every option promises a specific takeaway.",
     rule: "Informative: clear and direct. Every option promises one specific takeaway the viewer will get.",
   },
   bold: {
     label: "Bold / Curiosity",
+    hint: "Strong hook and an open loop. Never misleading clickbait.",
     rule: "Bold / Curiosity: a strong hook and an open loop that makes people want the rest. Never misleading clickbait: the episode must actually deliver what the hook promises.",
   },
 };
