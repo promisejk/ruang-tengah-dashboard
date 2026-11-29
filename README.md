@@ -13,6 +13,7 @@ npm run data       # regenerate src/data/*.json (fixed seed, same output every t
 npm run check      # print the key numbers behind every insight
 npm run patterns   # PASS/FAIL line for each pattern the story depends on
 npm run prompts    # PASS/FAIL line for each rule the tool prompts must contain
+npm run comments   # checks the simulated agent's flags against the comment text, and the moderation logic
 npm run build      # production build in dist/
 ```
 
@@ -28,7 +29,7 @@ npm run build      # production build in dist/
 | Clips | 2 | Episode-to-clips tracker: clips per episode, clicks to the full episode, clip fit chart, computed insights |
 | A/B Testing | 2 | Title and thumbnail tests in the style of YouTube's Test & Compare (winner by watch time share), computed learnings |
 | Content Package | 3 | Transcript in, ready-made prompt out: titles, thumbnail text, teaser clips, description + tags, Instagram captions. Tone and output language (Bahasa Indonesia or English) |
-| DM Summary | 3 | DMs and comments in, prompt out: priority table with scam flags, recurring themes with content ideas, draft replies |
+| Comments | 3 | Simulated comment-reading agent: summary, questions with editable draft replies, themes, and Judol Shield (online gambling spam: auto-hide + ban, hold for review, undo) |
 | Monthly Report | 4 | Results vs KPI targets |
 
 ## Data
@@ -41,9 +42,13 @@ npm run build      # production build in dist/
 - `ab_tests.json`: up to 3 variants per test with title, thumbnail text and color, style tags, impressions, CTR and watch time share; `status` is running, winner or inconclusive
 - `trends.json`, `kpi_targets.json`, `ab_tests.json`, `scheduled_content.json`, `meta.json` (definitions)
 
-## Tools: the "Build Prompt" pattern
+## Tools
 
-The tools don't call an AI API. The form collects the inputs, `src/lib/prompts.js` assembles one ready-made prompt, and the user copies it into Claude or ChatGPT. Sample transcript, sample DMs and example outputs live in `src/content/` (demo copy, written for this project).
+**Content Package** uses the "Build Prompt" pattern: no AI API. The form collects the inputs, `src/lib/prompts.js` assembles one ready-made prompt, and the user copies it into Claude or ChatGPT.
+
+**Comments** simulates an AI agent that reads YouTube comments, drafts replies and catches judol spam. The agent's output is pre-written in `src/content/comments.js` and labeled "Simulated agent output"; counts, summary sentences and moderation are computed live in `src/lib/comments.js`. In a real setup the agent would use the YouTube Data API (`commentThreads.list`, `comments.setModerationStatus`) with the channel owner's login.
+
+Sample transcript, comments and example outputs in `src/content/` are demo copy written for this project.
 
 A welcome popup explains the project on the first visit (remembered in localStorage) and can be reopened from "About this project" in the sidebar.
 

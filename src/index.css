@@ -64,3 +64,12 @@ body {
   outline: 2px solid var(--color-accent);
   outline-offset: 2px;
 }
+
+/*
+  Grid items default to "never narrower than my content", so a wide
+  table or chart pushes its column past the screen on phones. This lets
+  every grid column shrink; wide tables scroll inside their own box.
+*/
+.grid > * {
+  min-width: 0;
+}

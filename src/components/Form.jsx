@@ -27,9 +27,10 @@ export function TextArea({ rows = 8, ...props }) {
   return <textarea rows={rows} className={`${fieldClass} resize-y leading-relaxed`} {...props} />;
 }
 
-export function Select({ children, ...props }) {
+// onPage: white fill + border, for selects placed on the grey page instead of inside a card
+export function Select({ children, onPage = false, ...props }) {
   return (
-    <select className={`${fieldClass} cursor-pointer appearance-none bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2216%22 height=%2216%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%238a929c%22 stroke-width=%222%22><path d=%22m6 9 6 6 6-6%22/></svg>')] bg-[length:16px] bg-[right_1rem_center] bg-no-repeat pr-10 text-sm`} {...props}>
+    <select className={`${fieldClass} cursor-pointer appearance-none bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2216%22 height=%2216%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%238a929c%22 stroke-width=%222%22><path d=%22m6 9 6 6 6-6%22/></svg>')] bg-[length:16px] bg-[right_1rem_center] bg-no-repeat pr-10 text-sm ${onPage ? "border-line !bg-card shadow-card" : ""}`} {...props}>
       {children}
     </select>
   );

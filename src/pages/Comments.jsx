@@ -58,7 +58,7 @@ export default function Comments({ page }) {
       <PageHeader icon={page.icon} title={page.label} subtitle={<AgentLine />}>
         <div className="w-full sm:w-80">
           <Field label="Video" htmlFor="comments-video">
-            <Select id="comments-video" value={videoId} onChange={(e) => setVideoId(e.target.value)}>
+            <Select id="comments-video" onPage value={videoId} onChange={(e) => setVideoId(e.target.value)}>
               <option value="all">All videos ({VIDEO_IDS.length})</option>
               {VIDEO_IDS.map((id) => (
                 <option key={id} value={id}>{videoLabel(id)}</option>
