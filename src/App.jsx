@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router";
 import { MotionConfig } from "motion/react";
 import { PAGES } from "./config.js";
@@ -6,16 +6,18 @@ import Sidebar from "./components/Sidebar.jsx";
 import TopBar from "./components/TopBar.jsx";
 import WelcomeDialog, { hasSeenWelcome } from "./components/WelcomeDialog.jsx";
 import PlaceholderPage from "./pages/PlaceholderPage.jsx";
+// The landing page loads right away; every other page is its own file,
+// downloaded the first time someone opens it
 import Overview from "./pages/Overview.jsx";
-import YouTube from "./pages/YouTube.jsx";
-import Instagram from "./pages/Instagram.jsx";
-import Calendar from "./pages/Calendar.jsx";
-import Trends from "./pages/Trends.jsx";
-import Clips from "./pages/Clips.jsx";
-import ABTesting from "./pages/ABTesting.jsx";
-import ContentPackage from "./pages/ContentPackage.jsx";
-import Comments from "./pages/Comments.jsx";
-import Report from "./pages/Report.jsx";
+const YouTube = lazy(() => import("./pages/YouTube.jsx"));
+const Instagram = lazy(() => import("./pages/Instagram.jsx"));
+const Calendar = lazy(() => import("./pages/Calendar.jsx"));
+const Trends = lazy(() => import("./pages/Trends.jsx"));
+const Clips = lazy(() => import("./pages/Clips.jsx"));
+const ABTesting = lazy(() => import("./pages/ABTesting.jsx"));
+const ContentPackage = lazy(() => import("./pages/ContentPackage.jsx"));
+const Comments = lazy(() => import("./pages/Comments.jsx"));
+const Report = lazy(() => import("./pages/Report.jsx"));
 
 /*
   App = the frame (sidebar + top bar) plus the router.
@@ -65,6 +67,7 @@ function Frame() {
       <WelcomeDialog open={welcomeOpen} onClose={() => setWelcomeOpen(false)} />
 
       <main key={pathname} className="mx-auto max-w-7xl px-4 py-8 sm:px-8 sm:py-10 print:m-0 print:max-w-none print:p-0">
+        <Suspense fallback={<PageLoading />}>
         <Routes>
           {PAGES.map((page) => {
             const Page = BUILT[page.path];
@@ -79,7 +82,18 @@ function Frame() {
           <Route path="/tools/dm-summary" element={<Navigate to="/tools/comments" replace />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
+        </Suspense>
       </main>
+    </div>
+  );
+}
+
+// Shown for the split second while a page's file downloads
+function PageLoading() {
+  return (
+    <div role="status" className="flex min-h-[50vh] items-center justify-center text-sm text-muted">
+      <span className="mr-2 h-4 w-4 animate-spin rounded-full border-2 border-accent border-t-transparent" aria-hidden />
+      Loading page
     </div>
   );
 }
