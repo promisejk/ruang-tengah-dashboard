@@ -25,6 +25,7 @@ export const HONESTY_LABEL = "Fictional podcast · Simulated data";
 export const COLORS = {
   accent: "#3f64a9",
   accentSoft: "#eaf0f9",
+  accentHover: "#34558f",
   ink: "#1b1f24",
   body: "#5b6470",
   muted: "#8a929c",
